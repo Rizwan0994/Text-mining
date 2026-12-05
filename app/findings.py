@@ -28,7 +28,7 @@ def build_findings(data) -> str:
     html = [
         p("1. The data",
           f"The analysis uses {total:,} restaurant reviews: {counts['es']['records']:,} Spanish reviews from "
-          f"TripAdvisor (Madrid) and {counts['zh']['records']:,} Chinese reviews from Dianping. Labels come from "
+          f"TripAdvisor (Gijón, Spain) and {counts['zh']['records']:,} Chinese reviews from Dianping. Labels come from "
           f"the star rating (1-2 Negative, 3 Neutral, 4-5 Positive), the same rule for both languages. "
           f"Cleaning removed {removed:,} records (short, wrong-language or duplicate reviews). Both platforms are "
           f"dominated by positive reviews, so each language was sampled to a similar number of reviews per "

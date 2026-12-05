@@ -226,7 +226,7 @@ class DatasetPage(Page):
         self.data = data
         self.body.addWidget(stat_band([
             (f"{total:,}", "Reviews after cleaning"),
-            (f"{counts['es']['records']:,}", "Spanish (TripAdvisor, Madrid)"),
+            (f"{counts['es']['records']:,}", "Spanish (TripAdvisor, Gijón)"),
             (f"{counts['zh']['records']:,}", "Chinese (Dianping)"),
             (f"{removed:,}", "Removed: missing, irrelevant or duplicate"),
         ]))

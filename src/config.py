@@ -33,10 +33,10 @@ LABELS = ["Negative", "Neutral", "Positive"]
 # Source definitions. Both are published research datasets of restaurant reviews.
 SOURCES = {
     "es": {
-        "name": "TripAdvisor Restaurant Reviews v2.0.0, Madrid subset "
+        "name": "TripAdvisor Restaurant Reviews v2.0.0, Gijón (Spain) city file "
                 "(Pérez-Núñez, Blanco, Bolón-Canedo & Remeseiro, 2025)",
         "repo": "https://doi.org/10.5281/zenodo.14622324",
-        "files": ["https://zenodo.org/records/14622324/files/Madrid.zip"],
+        "files": ["https://zenodo.org/records/14622324/files/Gij%C3%B3n.zip"],
         "origin": "Restaurant reviews written by users on TripAdvisor (https://www.tripadvisor.es/)",
         "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
     },

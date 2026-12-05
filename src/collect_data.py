@@ -100,7 +100,7 @@ def collect_chinese(log: dict) -> pd.DataFrame:
 def find_spanish_zip() -> Path:
     zips = sorted(EXTERNAL.glob("*.zip"))
     if not zips:
-        sys.exit(f"Place the TripAdvisor city zip (e.g. Madrid.zip from {SOURCES['es']['repo']}) "
+        sys.exit(f"Place the TripAdvisor city zip (Gijón.zip from {SOURCES['es']['repo']}) "
                  f"in {EXTERNAL} and run again.")
     return zips[0]
 
