@@ -9,13 +9,9 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data (keep folder structure only)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
 
 # OS / editors
 .DS_Store
 .vscode/
 .idea/
+data/external/
