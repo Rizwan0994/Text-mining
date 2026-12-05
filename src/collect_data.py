@@ -3,7 +3,7 @@
 Chinese: the ASAP release (Dianping restaurant reviews) is downloaded from
 the authors' GitHub repository.
 Spanish: the TripAdvisor Restaurant Reviews release is downloaded once from
-Zenodo (a city zip such as Madrid.zip) and placed in data/external/.
+Zenodo (Gijón.zip) and placed in data/external/.
 
 No scraping of the original websites is done: the terms of use of both
 TripAdvisor and Dianping forbid automated collection, so the published
