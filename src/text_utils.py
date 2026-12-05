@@ -17,7 +17,7 @@ jieba.setLogLevel(logging.WARNING)
 URL_RE = re.compile(r"(https?://[\w./?=&%~:#+-]+|www\.[\w./?=&%~:#+-]+"
                     r"|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})", re.IGNORECASE | re.ASCII)
 MENTION_RE = re.compile(r"@[A-Za-z0-9_.]+")
-ESCAPED_WS_RE = re.compile(r"\\[nrt]")          # literal "\n" sequences found in ASAP
+ESCAPED_WS_RE = re.compile(r"\\+[nrt]")          # literal "\n" sequences found in ASAP
 DIGIT_RE = re.compile(r"\d+")
 SPACE_RE = re.compile(r"\s+")
 HAN_RE = re.compile(r"[一-鿿]")

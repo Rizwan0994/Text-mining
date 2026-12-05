@@ -1,0 +1,94 @@
+{
+  "collected_at_utc": "2026-12-05T14:12:31+00:00",
+  "method": "Download of the published research releases (Zenodo for Spanish, GitHub for Chinese); no direct scraping of TripAdvisor or Dianping",
+  "sources": {
+    "es": {
+      "name": "TripAdvisor Restaurant Reviews v2.0.0, Gijón (Spain) city file (Pérez-Núñez, Blanco, Bolón-Canedo & Remeseiro, 2025)",
+      "repo": "https://doi.org/10.5281/zenodo.14622324",
+      "files": [
+        "https://zenodo.org/records/14622324/files/Gij%C3%B3n.zip"
+      ],
+      "origin": "Restaurant reviews written by users on TripAdvisor (https://www.tripadvisor.es/)",
+      "license": "Creative Commons Attribution 4.0 (CC BY 4.0)"
+    },
+    "zh": {
+      "name": "ASAP: Chinese restaurant reviews from the Dianping app (Bu et al., NAACL 2021)",
+      "repo": "https://github.com/Meituan-Dianping/asap",
+      "files": [
+        "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/train.csv",
+        "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/dev.csv",
+        "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/test.csv"
+      ],
+      "origin": "User reviews written on Dianping (https://www.dianping.com/)",
+      "license": "Apache License 2.0"
+    }
+  },
+  "files": [
+    {
+      "url": "https://doi.org/10.5281/zenodo.14622324",
+      "local_file": "Gijón.zip",
+      "bytes": 16063027,
+      "sha256": "cec50fb43280e38998e1117255a760818ed1a80ff5b8299d3bb7d4f4e4bea584"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/train.csv",
+      "bytes": 36475033,
+      "sha256": "30912f5e2a866a4c0f654ec3461215f008b8b90d208f2c410f03369f43655de9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/dev.csv",
+      "bytes": 4891291,
+      "sha256": "54efc8f6bc26d63a9f87e3418cd68e47f2eb13a19085e85abe63f3eafafe2b44"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/test.csv",
+      "bytes": 4850010,
+      "sha256": "217dd27c1d5699067952474e40824935d56ecf8b5047950d6da3d1222976a2bd"
+    }
+  ],
+  "full_release": {
+    "es": {
+      "records": 78790,
+      "star_counts": {
+        "1": 8874,
+        "2": 4988,
+        "3": 9025,
+        "4": 21033,
+        "5": 34870
+      },
+      "group_counts": {
+        "Positive": 55903,
+        "Negative": 13862,
+        "Neutral": 9025
+      },
+      "city_file": "Gijón.zip",
+      "records_in_file_all_languages": 82142,
+      "excluded_not_spanish": 3352,
+      "date_range": [
+        "2008-01-01",
+        "2023-09-05"
+      ]
+    },
+    "zh": {
+      "records": 46730,
+      "star_counts": {
+        "1": 1535,
+        "2": 1597,
+        "3": 6742,
+        "4": 16963,
+        "5": 19893
+      },
+      "group_counts": {
+        "Positive": 36856,
+        "Neutral": 6742,
+        "Negative": 3132
+      }
+    }
+  },
+  "sampling": "Up to 3400 reviews per sentiment group (1-2, 3 and 4-5 stars) per language, random_state=42",
+  "fields_not_kept": "TripAdvisor userId and image links (privacy); users.pkl is not read",
+  "raw_records": {
+    "es": 10200,
+    "zh": 9932
+  }
+}

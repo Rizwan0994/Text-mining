@@ -27,18 +27,18 @@ TFIDF_PARAMS = dict(token_pattern=r"(?u)\S+", lowercase=False, ngram_range=(1, 2
 # Candidate settings for each model, compared on the validation split.
 CANDIDATES = {
     "Multinomial NB": [
-        {"alpha": a} for a in (0.05, 0.1, 0.3, 1.0)
+        {"alpha": a} for a in (0.3, 1.0, 2.0, 4.0, 8.0)
     ],
     "Logistic Regression": [
-        {"C": c, "class_weight": "balanced", "max_iter": 3000} for c in (1.0, 4.0, 10.0)
+        {"C": c, "class_weight": "balanced", "max_iter": 3000} for c in (0.25, 0.5, 1.0, 4.0)
     ],
     "Linear SVM": [
-        {"C": c, "class_weight": "balanced"} for c in (0.1, 0.3, 1.0)
+        {"C": c, "class_weight": "balanced"} for c in (0.03, 0.05, 0.1, 0.3)
     ],
     "Random Forest": [
         {"n_estimators": 300, "min_samples_leaf": leaf, "max_features": "sqrt",
          "class_weight": "balanced_subsample", "n_jobs": -1, "random_state": RANDOM_STATE}
-        for leaf in (1, 3)
+        for leaf in (1, 3, 5)
     ],
 }
 BUILDERS = {

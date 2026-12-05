@@ -49,7 +49,7 @@ class AppData:
 
     def removal_table(self):
         names = {"missing_text": "Missing text", "missing_or_unknown_label": "Missing rating / label",
-                 "wrong_script": "Wrong script (not Chinese / Latin)",
+                 "wrong_script": "Wrong script / mostly another language",
                  "english_text_in_spanish": "English text filed as Spanish",
                  "too_short": "Too short (< 3 tokens)",
                  "duplicate_conflicting_label": "Duplicate with conflicting label",
@@ -67,9 +67,10 @@ class AppData:
         return counter.most_common(n)
 
     def top_tfidf(self, lang, n=20, label=None):
-        mask = ((self.df["split"] == "train") & (self.df["language"] == lang)).to_numpy()
+        mask = (self.df["split"] == "train") & (self.df["language"] == lang)
         if label:
-            mask &= (self.df["label"] == label).to_numpy()
+            mask &= self.df["label"] == label
+        mask = mask.to_numpy()
         mean = np.asarray(self.X[mask].mean(axis=0)).ravel()
         order = mean.argsort()[::-1][:n]
         return [(self.terms[i], float(mean[i])) for i in order]

@@ -1,19 +1,18 @@
 """The five dashboard pages and their small building blocks."""
 import matplotlib
-
-matplotlib.use("QtAgg")
-
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, QSortFilterProxyModel, Qt  # noqa: E402
 from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QComboBox, QFrame, QGridLayout,  # noqa: E402
                                QHBoxLayout, QHeaderView, QLabel, QLineEdit, QPlainTextEdit,
-                               QPushButton, QScrollArea, QSizePolicy, QTableView, QVBoxLayout,
+                               QPushButton, QScrollArea, QSizePolicy, QTableView, QTextBrowser,
+                               QVBoxLayout,
                                QWidget)
 
 from app.theme import C, chip_style, icon  # noqa: E402
 from src import charts  # noqa: E402
 from src.config import LABELS, LANGUAGES  # noqa: E402
+from src.text_utils import ESCAPED_WS_RE  # noqa: E402
 
 SHORT = {"es": "Spanish", "zh": "Chinese"}
 EXAMPLES = {
@@ -112,10 +111,10 @@ class FrameTable(QAbstractTableModel):
         if role == Qt.DisplayRole:
             if isinstance(value, float):
                 return f"{value:.3f}" if value < 1.0001 and key != "rating" else f"{value:.0f}"
-            text = str(value)
+            text = " ".join(ESCAPED_WS_RE.sub(" ", str(value)).split())
             return text if len(text) < 160 else text[:157] + "…"
         if role == Qt.ToolTipRole and self.tooltips_col:
-            return str(self.df.iloc[index.row()][self.tooltips_col])
+            return ESCAPED_WS_RE.sub(" ", str(self.df.iloc[index.row()][self.tooltips_col]))
         if role == Qt.ForegroundRole and key in ("label", "predicted"):
             from PySide6.QtGui import QColor
             return QColor(charts.SENTIMENT_COLORS.get(str(value), C["ink"]))
@@ -177,7 +176,7 @@ class Page(QScrollArea):
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(24)
         for i, child in enumerate(widgets):
-            lay.addWidget(child, (stretch or [1] * len(widgets))[i])
+            lay.addWidget(child, (stretch or [1] * len(widgets))[i], Qt.AlignTop)
         self.body.addWidget(w)
         return w
 
@@ -242,11 +241,17 @@ class DatasetPage(Page):
         rem_df = pd.DataFrame(rows, columns=["reason", "es", "zh"])
         removal.setModel(FrameTable(rem_df, [("reason", "Reason"), ("es", "Spanish"), ("zh", "Chinese")]))
         removal.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
-        removal.setFixedHeight(36 + 32 * len(rem_df))
+        removal.setColumnWidth(1, 76)
+        removal.setColumnWidth(2, 76)
         removal.verticalHeader().setDefaultSectionSize(32)
+        removal.setFixedHeight(44 + 32 * len(rem_df))
+        removal.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        excluded = data.collection["full_release"]["es"].get("excluded_not_spanish", 0)
         self.row(titled(share, "Sentiment classes per language",
                         "Labels come from star ratings: 1-2 Negative, 3 Neutral, 4-5 Positive."),
-                 titled(removal, "Records removed during cleaning"), stretch=[3, 2])
+                 titled(removal, "Records removed during cleaning",
+                        f"Before sampling, {excluded:,} reviews in other languages were excluded "
+                        f"from the Gijón file."), stretch=[3, 2])
 
         self.section("Explore the reviews", "Filter by language, sentiment or split, and search the text. "
                      "Hover a row to read the full review.")
@@ -310,7 +315,7 @@ class DatasetPage(Page):
             return
         r = self.view_df.iloc[current.row()]
         self.detail.setText(f"<b>{r['record_id']}</b> · {SHORT[r['language']]} · {r['label']} "
-                            f"({int(r['rating'])} stars)<br><br><b>Original:</b> {r['text']}<br><br>"
+                            f"({int(r['rating'])} stars)<br><br><b>Original:</b> {ESCAPED_WS_RE.sub(" ", r['text'])}<br><br>"
                             f"<b>Tokens after cleaning:</b> {r['tokens']}")
         self.detail.setTextFormat(Qt.RichText)
 
@@ -359,13 +364,14 @@ class TextPage(Page):
         self.body.addWidget(bar)
         self.sim_note = label("", "muted", wrap=True)
         self.body.addWidget(self.sim_note)
-        self.sim_table = make_table(36 + 5 * 34)
+        self.sim_table = make_table(46 + 5 * 34)
         self.sim_table.verticalHeader().setDefaultSectionSize(34)
+        self.sim_table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.body.addWidget(self.sim_table)
         cross = data.cross_language_similarity()
         self.body.addWidget(label(
             f"Across languages the mean cosine similarity between a Spanish and a Chinese review is "
-            f"{cross:.4f}: the two vocabularies share no tokens, so the joint TF-IDF space behaves like two "
+            f"{cross:.6f}: the two vocabularies share no tokens, so the joint TF-IDF space behaves like two "
             f"separate blocks and each review is only ever close to reviews in its own language.",
             "muted", wrap=True))
         self.redraw()
@@ -485,8 +491,8 @@ class SentimentPage(Page):
             ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
         ratings.draw_with(draw_ratings)
         self.body.addWidget(titled(ratings, "Star ratings behind the labels",
-                                   "Sampling kept every review of rare classes, so 1-2 stars are "
-                                   "over-represented compared with the original platforms."))
+                                   "Sampling to equal class sizes over-represents 1-3 star reviews: on "
+                                   "both platforms most reviews have 4-5 stars."))
         self.input.setPlainText(EXAMPLES["es"])
         self.classify()
 
@@ -566,8 +572,9 @@ class ModelsPage(Page):
             r.update({k: m[name]["all"][k] for k, _ in METRIC_KEYS})
             r.update({f"f1_{lang}": m[name][lang]["f1_macro"] for lang in LANGUAGES})
             rows.append(r)
-        table = make_table(36 + 4 * 36)
+        table = make_table(46 + 4 * 36)
         table.verticalHeader().setDefaultSectionSize(36)
+        table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         cols = [("model", "Model"), ("val", "Val. macro F1")] + METRIC_KEYS + \
                [("f1_es", "Spanish F1"), ("f1_zh", "Chinese F1")]
         table.setModel(FrameTable(pd.DataFrame(rows), cols))
@@ -653,12 +660,29 @@ class ModelsPage(Page):
 
 
 # ---------------------------------------------------------------- 5. findings
-class FindingsPage(Page):
+class FindingsPage(QWidget):
+    """Written interpretation; a text browser lays out long mixed Latin/Chinese text reliably."""
+
     def __init__(self, data, findings_html):
-        super().__init__("Findings and conclusions",
-                         "What the analysis shows, written from the numbers computed on this machine.")
-        text = label(findings_html, "body", wrap=True)
-        text.setTextFormat(Qt.RichText)
-        text.setMaximumWidth(860)
-        self.body.addWidget(text)
-        self.body.addStretch(1)
+        super().__init__()
+        self.setObjectName("page")
+        self.setAttribute(Qt.WA_StyledBackground, True)
+        outer = QHBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        column = QWidget()
+        column.setMaximumWidth(1180)
+        outer.addWidget(column)
+        body = QVBoxLayout(column)
+        body.setContentsMargins(44, 36, 44, 0)
+        body.setSpacing(18)
+        body.addWidget(label("Findings and conclusions", "pageTitle", wrap=True))
+        body.addWidget(label("What the analysis shows, written from the numbers computed on this machine.",
+                             "pageLead", wrap=True))
+        self.text = QTextBrowser()
+        self.text.setObjectName("findings")
+        self.text.setOpenLinks(False)
+        self.text.setFrameShape(QFrame.NoFrame)
+        self.text.document().setDocumentMargin(0)
+        self.text.setHtml(f"<div style='font-size:15px; line-height:150%'>{findings_html}</div>")
+        self.text.setMaximumWidth(920)
+        body.addWidget(self.text, 1)

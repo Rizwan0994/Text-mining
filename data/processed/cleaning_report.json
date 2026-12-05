@@ -1,0 +1,89 @@
+{
+  "raw_records": {
+    "es": 10200,
+    "zh": 9932
+  },
+  "missing_values_raw": {
+    "record_id": 0,
+    "language": 0,
+    "text": 0,
+    "rating": 0,
+    "source_review_id": 0,
+    "restaurant_id": 9932,
+    "review_date": 9932,
+    "source_file": 0,
+    "source_url": 0,
+    "label": 0
+  },
+  "removed": {
+    "missing_text": {
+      "es": 0,
+      "zh": 0
+    },
+    "missing_or_unknown_label": {
+      "es": 0,
+      "zh": 0
+    },
+    "wrong_script": {
+      "es": 0,
+      "zh": 2
+    },
+    "english_text_in_spanish": {
+      "es": 0,
+      "zh": 0
+    },
+    "too_short": {
+      "es": 0,
+      "zh": 0
+    },
+    "duplicate_conflicting_label": {
+      "es": 0,
+      "zh": 0
+    },
+    "duplicate": {
+      "es": 1,
+      "zh": 6
+    }
+  },
+  "encoding_repaired": {
+    "es": 148,
+    "zh": 9656
+  },
+  "clean_records": {
+    "es": 10199,
+    "zh": 9924
+  },
+  "class_counts": {
+    "es": {
+      "Neutral": 3400,
+      "Positive": 3400,
+      "Negative": 3399
+    },
+    "zh": {
+      "Neutral": 3398,
+      "Positive": 3396,
+      "Negative": 3130
+    }
+  },
+  "split_counts": {
+    "es": {
+      "test": 1530,
+      "train": 7139,
+      "validation": 1530
+    },
+    "zh": {
+      "test": 1489,
+      "train": 6947,
+      "validation": 1488
+    }
+  },
+  "settings": {
+    "min_tokens": {
+      "es": 3,
+      "zh": 3
+    },
+    "min_script_ratio": 0.5,
+    "split": "70/15/15 stratified on language+label",
+    "random_state": 42
+  }
+}

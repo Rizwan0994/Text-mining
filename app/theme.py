@@ -62,6 +62,7 @@ QScrollArea > QWidget > QWidget {{ background: {C['surface']}; }}
 #bigLabel {{ color: {C['muted']}; font-size: 13px; }}
 #statCell {{ border-left: 1px solid {C['rule']}; }}
 #statCellFirst {{ border: none; }}
+#findings {{ background: {C['surface']}; border: none; }}
 #panel {{ background: {C['faint']}; border-radius: 12px; }}
 #body {{ font-size: 15px; line-height: 150%; }}
 #muted {{ color: {C['muted']}; font-size: 13px; }}

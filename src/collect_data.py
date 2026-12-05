@@ -7,13 +7,13 @@ Zenodo (Gijón.zip) and placed in data/external/.
 
 No scraping of the original websites is done: the terms of use of both
 TripAdvisor and Dianping forbid automated collection, so the published
-research releases of the reviews are used instead. User identifiers, image
-links and page URLs from the TripAdvisor files are not kept.
+research releases of the reviews are used instead. User identifiers and image
+links from the TripAdvisor files are not kept; the public review page URL is kept as provenance.
 """
 import hashlib
 import io
 import json
-import pickletools
+import pickle
 import sys
 import urllib.request
 import zipfile
@@ -26,8 +26,8 @@ from src.config import (COLLECTION_LOG, DATA_RAW, PER_CLASS, RANDOM_STATE, RAW_C
                         RAW_SPANISH, ROOT, SOURCES)
 
 EXTERNAL = ROOT / "data" / "external"
-SAFE_PICKLE_MODULES = ("pandas", "numpy", "builtins", "copyreg", "datetime", "collections",
-                       "_codecs", "functools")
+SAFE_BUILTINS = {("builtins", "slice"), ("builtins", "object"), ("_codecs", "encode"),
+                 ("copyreg", "_reconstructor"), ("datetime", "datetime"), ("datetime", "date")}
 
 
 def download(url: str) -> bytes:
@@ -62,13 +62,17 @@ def summarise(df: pd.DataFrame, star_col: str) -> dict:
     }
 
 
-def check_pickle(payload: bytes) -> None:
-    """Refuse a pickle that would import anything other than pandas/numpy internals."""
-    for opcode, arg, _ in pickletools.genops(payload):
-        if opcode.name in ("GLOBAL", "STACK_GLOBAL") and isinstance(arg, str):
-            module = arg.split(" ")[0]
-            if not module.startswith(SAFE_PICKLE_MODULES):
-                raise ValueError(f"Unexpected module in pickle: {arg}")
+class SafeUnpickler(pickle.Unpickler):
+    """Only lets the pickle build pandas/numpy objects, so it cannot run other code."""
+
+    def find_class(self, module, name):
+        if module.split(".")[0] in ("pandas", "numpy") or (module, name) in SAFE_BUILTINS:
+            return super().find_class(module, name)
+        raise pickle.UnpicklingError(f"Blocked class in pickle: {module}.{name}")
+
+
+def load_pickle(payload: bytes) -> pd.DataFrame:
+    return SafeUnpickler(io.BytesIO(payload)).load()
 
 
 def collect_chinese(log: dict) -> pd.DataFrame:
@@ -93,6 +97,7 @@ def collect_chinese(log: dict) -> pd.DataFrame:
         "restaurant_id": pd.NA,
         "review_date": pd.NA,
         "source_file": "asap/data/" + sampled["asap_split"] + ".csv",
+        "source_url": SOURCES["zh"]["repo"],
     })
     return out
 
@@ -113,15 +118,19 @@ def collect_spanish(log: dict) -> pd.DataFrame:
     with zipfile.ZipFile(path) as zf:
         name = next(n for n in zf.namelist() if n.endswith("reviews.pkl"))
         payload = zf.read(name)
-    check_pickle(payload)
-    reviews = pd.read_pickle(io.BytesIO(payload))
+    reviews = load_pickle(payload)
     del payload
+    reviews = reviews.rename(columns={"reviewId": "review_id", "itemId": "item_id"})
+    file_records = len(reviews)
+    language_counts = reviews["language"].value_counts()
 
     reviews = reviews[reviews["language"] == "es"].copy()
     reviews["stars"] = (reviews["rating"] // 10).astype(int)        # 10-50 scale -> 1-5
     reviews = reviews[reviews["stars"].between(1, 5)]
     log["full_release"]["es"] = summarise(reviews, "stars")
     log["full_release"]["es"]["city_file"] = path.name
+    log["full_release"]["es"]["records_in_file_all_languages"] = int(file_records)
+    log["full_release"]["es"]["excluded_not_spanish"] = int(file_records - language_counts.get("es", 0))
     log["full_release"]["es"]["date_range"] = [str(reviews["date"].min()), str(reviews["date"].max())]
 
     sampled = sample_per_class(reviews, "stars").sort_values("review_id").reset_index(drop=True)
@@ -136,6 +145,7 @@ def collect_spanish(log: dict) -> pd.DataFrame:
         "restaurant_id": sampled["item_id"],
         "review_date": sampled["date"].astype(str),
         "source_file": path.name + "/" + name,
+        "source_url": sampled["url"],
     })
     return out
 
@@ -148,7 +158,7 @@ def main():
            "sources": SOURCES, "files": [], "full_release": {},
            "sampling": (f"Up to {PER_CLASS} reviews per sentiment group "
                         f"(1-2, 3 and 4-5 stars) per language, random_state={RANDOM_STATE}"),
-           "fields_not_kept": "TripAdvisor user_id, image links and page URLs (privacy)"}
+           "fields_not_kept": "TripAdvisor userId and image links (privacy); users.pkl is not read"}
 
     es = collect_spanish(log)
     zh = collect_chinese(log)

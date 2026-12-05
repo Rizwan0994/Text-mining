@@ -1,0 +1,727 @@
+{
+  "top_terms": {
+    "es": [
+      [
+        "no",
+        0.04637
+      ],
+      [
+        "comida",
+        0.03026
+      ],
+      [
+        "buena",
+        0.02219
+      ],
+      [
+        "calidad",
+        0.02104
+      ],
+      [
+        "servicio",
+        0.02046
+      ],
+      [
+        "precio",
+        0.02013
+      ],
+      [
+        "sin",
+        0.01941
+      ],
+      [
+        "sitio",
+        0.01919
+      ],
+      [
+        "buen",
+        0.01629
+      ],
+      [
+        "menu",
+        0.01565
+      ],
+      [
+        "comer",
+        0.01529
+      ],
+      [
+        "restaurante",
+        0.01411
+      ],
+      [
+        "atencion",
+        0.0141
+      ],
+      [
+        "poco",
+        0.01396
+      ],
+      [
+        "gijon",
+        0.0139
+      ],
+      [
+        "trato",
+        0.01378
+      ],
+      [
+        "nada",
+        0.01312
+      ],
+      [
+        "pedimos",
+        0.01282
+      ],
+      [
+        "bueno",
+        0.01272
+      ],
+      [
+        "platos",
+        0.01267
+      ]
+    ],
+    "zh": [
+      [
+        "很",
+        0.0342
+      ],
+      [
+        "不",
+        0.02919
+      ],
+      [
+        "还",
+        0.02711
+      ],
+      [
+        "味道",
+        0.02442
+      ],
+      [
+        "好",
+        0.02364
+      ],
+      [
+        "不错",
+        0.02263
+      ],
+      [
+        "没有",
+        0.02177
+      ],
+      [
+        "感觉",
+        0.02125
+      ],
+      [
+        "菜",
+        0.01937
+      ],
+      [
+        "服务员",
+        0.01904
+      ],
+      [
+        "好吃",
+        0.01834
+      ],
+      [
+        "就是",
+        0.01797
+      ],
+      [
+        "没",
+        0.01679
+      ],
+      [
+        "多",
+        0.01671
+      ],
+      [
+        "比较",
+        0.01664
+      ],
+      [
+        "要",
+        0.01663
+      ],
+      [
+        "但是",
+        0.01591
+      ],
+      [
+        "这家",
+        0.01495
+      ],
+      [
+        "服务",
+        0.01477
+      ],
+      [
+        "一般",
+        0.01447
+      ]
+    ]
+  },
+  "top_terms_by_label": {
+    "es": {
+      "Negative": [
+        [
+          "no",
+          0.06805
+        ],
+        [
+          "ni",
+          0.02488
+        ],
+        [
+          "comida",
+          0.02476
+        ],
+        [
+          "mal",
+          0.0228
+        ],
+        [
+          "sin",
+          0.02112
+        ],
+        [
+          "nada",
+          0.01906
+        ],
+        [
+          "servicio",
+          0.01819
+        ],
+        [
+          "mala",
+          0.01753
+        ],
+        [
+          "camarero",
+          0.01706
+        ],
+        [
+          "pedimos",
+          0.01668
+        ],
+        [
+          "mesa",
+          0.01624
+        ],
+        [
+          "sitio",
+          0.01539
+        ]
+      ],
+      "Neutral": [
+        [
+          "no",
+          0.04795
+        ],
+        [
+          "comida",
+          0.03331
+        ],
+        [
+          "buena",
+          0.02705
+        ],
+        [
+          "precio",
+          0.02372
+        ],
+        [
+          "servicio",
+          0.0226
+        ],
+        [
+          "poco",
+          0.02227
+        ],
+        [
+          "sitio",
+          0.02033
+        ],
+        [
+          "sin",
+          0.01971
+        ],
+        [
+          "calidad",
+          0.01938
+        ],
+        [
+          "buen",
+          0.01801
+        ],
+        [
+          "bastante",
+          0.01795
+        ],
+        [
+          "menu",
+          0.01743
+        ]
+      ],
+      "Positive": [
+        [
+          "comida",
+          0.03271
+        ],
+        [
+          "buena",
+          0.03193
+        ],
+        [
+          "calidad",
+          0.0286
+        ],
+        [
+          "buen",
+          0.02696
+        ],
+        [
+          "excelente",
+          0.0261
+        ],
+        [
+          "precio",
+          0.02394
+        ],
+        [
+          "recomendable",
+          0.02328
+        ],
+        [
+          "no",
+          0.02311
+        ],
+        [
+          "trato",
+          0.0222
+        ],
+        [
+          "sitio",
+          0.02184
+        ],
+        [
+          "gijon",
+          0.02111
+        ],
+        [
+          "servicio",
+          0.02061
+        ]
+      ]
+    },
+    "zh": {
+      "Negative": [
+        [
+          "不",
+          0.0388
+        ],
+        [
+          "还",
+          0.02945
+        ],
+        [
+          "服务员",
+          0.0276
+        ],
+        [
+          "没有",
+          0.02732
+        ],
+        [
+          "没",
+          0.02501
+        ],
+        [
+          "菜",
+          0.02392
+        ],
+        [
+          "很",
+          0.02382
+        ],
+        [
+          "好",
+          0.02016
+        ],
+        [
+          "味道",
+          0.01989
+        ],
+        [
+          "要",
+          0.01961
+        ],
+        [
+          "就是",
+          0.01895
+        ],
+        [
+          "服务",
+          0.01854
+        ]
+      ],
+      "Neutral": [
+        [
+          "很",
+          0.03282
+        ],
+        [
+          "不",
+          0.02916
+        ],
+        [
+          "还",
+          0.02908
+        ],
+        [
+          "味道",
+          0.02749
+        ],
+        [
+          "不错",
+          0.02507
+        ],
+        [
+          "感觉",
+          0.02507
+        ],
+        [
+          "没有",
+          0.02271
+        ],
+        [
+          "好",
+          0.02266
+        ],
+        [
+          "比较",
+          0.02224
+        ],
+        [
+          "一般",
+          0.01927
+        ],
+        [
+          "多",
+          0.01838
+        ],
+        [
+          "就是",
+          0.01828
+        ]
+      ],
+      "Positive": [
+        [
+          "很",
+          0.04515
+        ],
+        [
+          "不错",
+          0.02951
+        ],
+        [
+          "好",
+          0.02782
+        ],
+        [
+          "味道",
+          0.02552
+        ],
+        [
+          "好吃",
+          0.02446
+        ],
+        [
+          "还",
+          0.02299
+        ],
+        [
+          "感觉",
+          0.02166
+        ],
+        [
+          "不",
+          0.02035
+        ],
+        [
+          "喜欢",
+          0.01834
+        ],
+        [
+          "比较",
+          0.01821
+        ],
+        [
+          "还有",
+          0.01801
+        ],
+        [
+          "就是",
+          0.01676
+        ]
+      ]
+    }
+  },
+  "examples": {
+    "es": [
+      {
+        "query": {
+          "record_id": "es-03708",
+          "label": "Negative",
+          "text": "Personal desagradable. Me hubiese gustado valorar la comida de este local pero los camareros fueron tan desagradables que se me quitaron las ganas de pedir nada, me marché, será por sidrerías?"
+        },
+        "neighbours": [
+          {
+            "record_id": "es-09769",
+            "label": "Negative",
+            "similarity": 0.2274,
+            "text": "Asco de camareros. Jamás vi unos camareros tan desagradables, maleducados y con tan malas formas como dos de sus trabajadores. Precios desorbitados"
+          },
+          {
+            "record_id": "es-05116",
+            "label": "Negative",
+            "similarity": 0.1623,
+            "text": "De cero. Quería probar este sitio porque me lo recomendaron y viendo que estaba bien puntuada en TripAdvisor me decidí mejor no lo hubiera echo na más entrar como si fuéramos trasparentes nadie nos dijo ni un buenas es más tuvimos que yamat al camarero para que nos pudiera algo ya con esa entrada ya"
+          },
+          {
+            "record_id": "es-04485",
+            "label": "Negative",
+            "similarity": 0.1582,
+            "text": "Preferimos McDonald's. Íbamos 4 personas a cenar, primero tomamos un par de sidras, pero viendo el trato del personal se nos quitaron las ganas de cenar. Así que acabamos de tomar nuestras sidras y fuimos a cenar a un McDonald's, allí por lo menos sonríen"
+          },
+          {
+            "record_id": "es-09869",
+            "label": "Neutral",
+            "similarity": 0.1568,
+            "text": "Buena comida, personal desagradable. Sitio muy bonito, bonitas vistas y muy buena comida.\nServicio mediocre, las chicas podrian ser más amables !"
+          },
+          {
+            "record_id": "es-07156",
+            "label": "Negative",
+            "similarity": 0.1566,
+            "text": "Desastre. Diosssss como puede haber tantos camareros y ser tan lentos..... El producto bueno peroooo acaba no mereciendo la pena"
+          }
+        ]
+      },
+      {
+        "query": {
+          "record_id": "es-08807",
+          "label": "Neutral",
+          "text": "Buen sitio para cenar de picoteo.. Sitio recomendable para cenar de picoteo. Tienen gran variedad de raciones. La calidad del producto está muy bien, así como el precio. El local en si no es muy bonito / modernos pero en general está bien el sitio. Recomendable!!"
+        },
+        "neighbours": [
+          {
+            "record_id": "es-02665",
+            "label": "Positive",
+            "similarity": 0.3062,
+            "text": "Great food in a beatiful environment. Fuimos por pescado y salimos todos (4x) muy satisfechos. Los postres son memorables!!\nEn general, un sitio muy recomendable!!"
+          },
+          {
+            "record_id": "es-01434",
+            "label": "Positive",
+            "similarity": 0.2349,
+            "text": "Sitio recomendable. He estado dos veces este verano en plan tapeo a la hora de la cena.\n\nTanto la calidad, como los precios y el servicio son muy correctos.\n\nUn sitio recomendable"
+          },
+          {
+            "record_id": "es-05243",
+            "label": "Positive",
+            "similarity": 0.2139,
+            "text": "Gran sitio.. Buenos productos y mejor atención. Un 10...sitio muy recomendable. Raciones muy buenas. 😊 fue jna cena muy buena"
+          },
+          {
+            "record_id": "es-07109",
+            "label": "Positive",
+            "similarity": 0.2089,
+            "text": "Recomendable 100%. Gracias a una recomendación tuvimos la suerte de pasarnos por allí y disfrutar de algunos de sus productos, un sitio recomendable 100%"
+          },
+          {
+            "record_id": "es-05343",
+            "label": "Positive",
+            "similarity": 0.2024,
+            "text": "Sitio muy recomendable en Gijon. Muy buen sitio, cerca del centro y con una decoración fresca y moderna. La comida muy rica y buena cantidad. Recomendado 100%"
+          }
+        ]
+      },
+      {
+        "query": {
+          "record_id": "es-05290",
+          "label": "Positive",
+          "text": "Excelente. No hay otra palabra para describirlo. Fuimos dos adultos y dos niños. Con 3 raciones comimos. Cachopo individual, mejillones y chipirones. La. comida buenísima y la atención excepcional. Paola, la camarera, un diez. Pendiente de todo pero sin agobiar, que es un punto muy difícil de encont"
+        },
+        "neighbours": [
+          {
+            "record_id": "es-06753",
+            "label": "Positive",
+            "similarity": 0.2532,
+            "text": "Estupendo. Para repetir. Estupendo restaurante. Pedimos menú cachopo para dos adultos y un niño y comimos de sobra. El trato es exquisito, no solo con los adultos, sino también con los niños. Muy atento el maitre y las dos camareras, en concreto nos atendió Tini y fue encantadora. Repetiremos sin du"
+          },
+          {
+            "record_id": "es-05525",
+            "label": "Positive",
+            "similarity": 0.2116,
+            "text": "Excelente. Reservamos para 8 adultos y dos niños,.\nComimos el menú del sábado, que era abundante y excelente, que además de un entrante, dos primeros a elegir y dos segundos a elegir, y una variedad de postres, incluye la bodega y los cafés.\nEl ambiente es muy agradable, y la atención, muy buena.\nRe"
+          },
+          {
+            "record_id": "es-04165",
+            "label": "Negative",
+            "similarity": 0.2001,
+            "text": "No se puede ser más prepotente. Llegamos a las 9:30 de la noche, dos adultos y dos niños, guiados por las buenas críticas de trío advisor. Es un local pequeño, tenía alguna mesa libre. Desde la misma puerta, una camarera se dirigió a nosotros: ¿tienen reserva? No. Pues, sin reserva, no se atiende a "
+          },
+          {
+            "record_id": "es-09694",
+            "label": "Positive",
+            "similarity": 0.1791,
+            "text": "ESPECTACULAR. La comida buenísima, la atención de 10. La calidad, cantidad y el precio muy bien, el camarero que nos atendió fue súper majo y simpático. Sin duda alguna 100% recomendable. Con ganas de repetir de nuevo"
+          },
+          {
+            "record_id": "es-09470",
+            "label": "Neutral",
+            "similarity": 0.1684,
+            "text": "Me han cobrado la bolsa por llevarme comida para casa!!!!. Fuimos 2 adultos y dos niños, recomendados muy bien acabamos comiendo dos cachopos, ya que lo que inicialmente queríamos era mucho, aún así fue mucho, no comimos el segundo mitad por no dejarlo, y el resto solicitamos para llevar, la sorpres"
+          }
+        ]
+      }
+    ],
+    "zh": [
+      {
+        "query": {
+          "record_id": "zh-01193",
+          "label": "Negative",
+          "text": "今天又有得饮啦，是親友要娶新抱了。婚就是番禺十八海鲜酒家 ，本酒家在市桥南郊。三号地铁在百越广场乘坐番5号车到新涌市场下，过了路向前行约400就是了。都算易找。酒家门前是个仃车场，依傍着是金业别墅，交通可算方便。酒家楼下设有抽烟区摆设着小枱，还有河流似鱼池，小桥流水，小艇布局很有鱼米之乡的格局。经过楼梯直上二楼。哇二楼大厅大，装修都可以，还可以摆上婚宴叁十桌宴。旁边还有厢房添。宴席开始了，菜式来了，到后来摆了乌拢冰镇贝上了清蒸鲍，不是十二只，小了一只，再来罗氏虾焗伊面不是很理想，虾不鲜，有些霉，以后菜式味道一般。再讲下从开围到结束未見有饮料，服务员够勤帮忙针茶。可笑高脚酒杯用来盛茶，真是怪怪地"
+        },
+        "neighbours": [
+          {
+            "record_id": "zh-00009",
+            "label": "Neutral",
+            "similarity": 0.0997,
+            "text": "10月14日去的，点了半只葱油鸡、一条西江边鱼、鼓汁蒸霸王花、4只大罗氏虾，一共四个菜，两支饮料，两人吃。好的，以下来评论一下菜式：1、葱油鸡味道可以，半只两人够吃 ，味道偏咸和油多了点，总体可以。2、一斤二两的西江边鱼，臭泥臭电油味。3、鼓汁蒸霸王花，超级难吃，超级难吃，超级难吃，重要的说三遍。4、四只大罗氏虾，约扫把棍大小，用沸水煮，点蒜头酱油，味道很好很清甜，但4只称了46元，真心贵。随后结账162元，价格还适中。跟着来评价一下环境和服务态度：1、环境一般，感觉像乡下大排档。2、服务员工作散漫。最后来总结一下：菜式一般，价格偏贵，环境简陋，服务有待提高----资深食客。"
+          },
+          {
+            "record_id": "zh-01557",
+            "label": "Neutral",
+            "similarity": 0.0949,
+            "text": "位于番禺区桥南街市良路9号(近金业别墅正门)，地方算数比较好找的，刚好在转弯角的位置！这旺十八海鲜酒家，别具格调，装修奢华、大气、时尚、温馨、浪漫。绝对是婚庆、宴会的必然之选！对于番禺的人士来说且交通便利。位置适中。但对于广州的朋友来说，路程相对有点远，而且位置属于比较偏！这里的海鲜是最出名的，店名都已经表明自己的身份啦！本人觉得，这里的装修真的算是豪华，但是对于消费价格本人觉得也是相对高的，特别是海鲜，这里的海鲜都是十八冲新鲜运来的，而且品种相对比较多，生猛是这里的特点，还有就是这里的鸡是做的不错的！大家可以过来品尝一下，这里有大型的停车场，而且这里的服务比较好！每个人都是专业人士，服务大家"
+          },
+          {
+            "record_id": "zh-08421",
+            "label": "Neutral",
+            "similarity": 0.0868,
+            "text": "这间店在同德开了很久了，那时候也算是间不算的酒店，随着同德的不断开发和发展，酒店已是林林种种，到处开花了，现在不觉是什么了，感觉已旧了，但交通方便，多路的公交就在门前。酒楼设在二楼，大厅旁有偏房，不算很大。人多噪杂，枱与枱过密，但点心每天特价便民，不贵，口感也不错，由于太久无相约，聊天之中忘了拍照，遗撼，由茶市到午饭都不算贵，砂锅焗鱼头真是好味，料足才三十多元，酸莱粉肠煲二十六元，味不错酸菜醒胃。罗卜糕粒粒皮外脆内软再在面上洒上可能面包碎或麦皮碎香特别，很有创意，卖相也靓，北方云吞皮就厚些，味也一般，羗汁糕煎得很香，羗计味浓，其它就不过不失，总体还是不错的，服务也很好，因有小朋友耍求換枱也很乐"
+          },
+          {
+            "record_id": "zh-03764",
+            "label": "Positive",
+            "similarity": 0.084,
+            "text": "好荣幸抽中海皇酒家的霸王餐哦！该酒家位于吉大钰海环球金融中心的四楼，交通十分便利，坐车到中电大厦或水湾北站，然后走一小段路就可以到了。听海皇的大厨介绍，这里以潮汕菜系为主，菜式讲求色、香、味。今天试食的菜都很漂亮、很精致的！首先推荐的是手打鱼滑，非常滑嫩清甜！还有，用果木火烤的烧鹅皮脆肉嫩多汁，用菠菜榨汁做成的杂菜煲很清新，用南瓜雕刻而成的凤凰栩栩如生，用松茸煲的𦟌肉汤香味十分浓郁，用西瓜拼凑出的美人鱼水果盘好特别，用红米磨制的红米肠口感很好很新颖……看图，图片就是最好的证明！另外，这里的早茶点心种类也蛮多的，大厅消费还可以享有折扣优惠呢，详情可以致电酒家～希望海皇酒家生意越来越好！！"
+          },
+          {
+            "record_id": "zh-02008",
+            "label": "Negative",
+            "similarity": 0.0815,
+            "text": "初到杭州第一个晚上，酒家旁边就是住的友好饭店，六点多下来吃饭，酒家已经人满为患，装修和风格都酷似港式茶餐厅，菜式和价格挂在墙上一目了然，看上去个个都是招牌个个都是经典，价格也不便宜，但在这样都地段就勉强接受了。没想到味道比大排档还不如，东坡肉肥肉分离，分明是两个部位凑在一起。宋嫂鱼羹35，不外婆家杭州酒家还贵一倍，梅菜刀豆和炒牛柳都特别咸。点菜时根本不容的你细问，问了立马写上去，结账不能刷卡，这家店纯粹是骗外地人的。"
+          }
+        ]
+      },
+      {
+        "query": {
+          "record_id": "zh-07928",
+          "label": "Neutral",
+          "text": "这家就在靠近东骏那边。一到中午或晚上都挺多人的，因为附近都有几间学校。                                                              这里的收费也算合理，肠粉在平均7块左右，还有粥那些提供。                                                                         \\\\n店面也算干净整洁。但是肠粉厚了点，分量也不多。服务更是不值一提。。"
+        },
+        "neighbours": [
+          {
+            "record_id": "zh-01670",
+            "label": "Neutral",
+            "similarity": 0.137,
+            "text": "位置：这里的位置非常好找，就在铁三附近，就可以看到诚胜和的红色巨大招牌。服务：这里的服务我不得不说真的是很不好，也许是因为这里在学校旁边，服务起来有一种暴力模式，因为今天是第一次去不太清楚点饭模式，但是服务人员就很凶，本来点的是8块钱的三鲜馄饨，付钱的时候要了12，我说我要的是三鲜馄饨，她说汤是三鲜的，馄饨是大肉的，这种狡辩让我很不开心。环境：这里的环境还算干净整洁，店面相对也比较大，整体比较规规矩矩和大多数店差不多的。口味：这家上饭速度很不错，挺快的，饺子里的馅也挺多的挺实在的，中午学生在这里挺实惠的。总之这家是一家不错的店，就是服务态度需要改善。"
+          },
+          {
+            "record_id": "zh-06752",
+            "label": "Neutral",
+            "similarity": 0.1182,
+            "text": "离学校比较近，不过也因为是早就知道银记肠粉是百年老店的原因，所以就特地去吃了。店里面的人比较多，位子有点偏少，而且不知道为什么给人一种不是特别干净的感觉。肠粉整体来说偏贵，。因为以前没有听说过炸肠粉，所以就尝试了一下。上菜速度比较慢，大概等了十几分钟。炸肠粉原来是裹着油条的肠粉，因为油条吸收了酱油，所以整体显得特别咸。而且油条不脆，吃起来没有很好的口感。当然因为我是第一次吃所以并不知道正宗的炸肠粉是怎样的，但是银记的炸肠粉我不推荐。听说最好吃的是鲜虾肠粉，希望下次能试一试！"
+          },
+          {
+            "record_id": "zh-03224",
+            "label": "Neutral",
+            "similarity": 0.1131,
+            "text": "在大润发这边吃lunch，朋友想吃点清淡的，就来了这间吃。旁边也有一家吃粉吃粥的，但是我早餐已经吃了2碟肠粉了，实在吃不下肠粉，就来了这间。广州好像都没有怎么见过这间过桥米线。                                              \\\\n所以怀着做白老鼠的心态去的。但其实味道还不错，重点是分量挺多的。                                                \\\\n最便宜的好像是18块钱，味道还不错~没有wifi。"
+          },
+          {
+            "record_id": "zh-06239",
+            "label": "Neutral",
+            "similarity": 0.1127,
+            "text": "煎饼屋，自然是以煎饼为主，不过也附带着家常炒菜，位置很好找，就在海泉湾再往西一点，附近吃的挺多，和同学来这里吃过两次，整体都是比较满意的，生意不错，下午饭店的时候几乎都能坐满，两个人要上三个菜足够，京酱肉丝，土豆丝，泡菜肉丝这些都比较适合卷煎饼，煎饼口感不错，两个人一份够吃，炒菜比较常规，粥还不错，虽然感觉很家常，但和煎饼很配，平日里吃饭聚会比较推荐！价钱适中，环境也算干净整洁，喜欢吃煎饼的可以来试试。"
+          },
+          {
+            "record_id": "zh-06727",
+            "label": "Neutral",
+            "similarity": 0.0948,
+            "text": "短暂回学校待两天的日子里又来吃古越农家，感觉不知道是我要求变高了还是他们家确实粗犷了一些，总之感觉不如以前那么精致了。中午去的，卫生条件挺一般，有苍蝇一直围绕桌子转。点了稻香肉，芋儿煲还有两个什么不太记得了，稻香肉依然很大块，肥肉多瘦肉少，以前能吃挺多的，现在吃两块就吃不下了。本来想去附近吃蔡家坡的，但不知道是不是公寓附近这家店已经专心做外卖了，根本没有人接待，所以相比之下这家店还算是学生公寓附近比较不错的了"
+          }
+        ]
+      },
+      {
+        "query": {
+          "record_id": "zh-09124",
+          "label": "Positive",
+          "text": "以前南京大排档特别火，到晚了肯定要排队的，现在可能是便宜又好吃又有特色的餐厅太多了，南京大排档不用排队等候了，每次都是直接就有位置可以马上点菜。世茂工三里餐饮挺多，大多都不用排队等候。南京大排档关键的好处是便宜，每种菜量都不大，价格也低，所以可以多尝几种。今天我们是三个女生简单吃，一共106，用大众点评买单还减了15，不贵，不过我们是简单吃，要是正经吃正餐的话，肯定价格要翻倍吧。菜品最推荐民国美龄粥，太棒了！今天点的菜全吃光了。南京大排档的环境很有特色，服务员都比较敬业，干活麻利，挺好。但是感觉他家的菜品种类不多，而且一直没什么新菜，这不太好，可能这也是竞争力下降，顾客减少的一个原因啊。不过我"
+        },
+        "neighbours": [
+          {
+            "record_id": "zh-02164",
+            "label": "Positive",
+            "similarity": 0.1924,
+            "text": "南京大排档去了不是一次两次了，这次朋友从，青岛来觉得他肯定没有吃过南方菜，结果去了才知道他以前在南京呆过很久，不过正，并不排除我对南京大排档的热爱，特别是里面的一些经典小吃，如美龄粥，大螺丝都是我的最爱。味道还是一如既往的好，不过现在好像人气没有原来那么旺了，估计也是竞争比较激烈。还点了个金陵啤酒，味道有点淡，但是对于我这种不喝酒的人来说，感觉还是不错。桂花鸭味道不错，只是有点油腻，鸭子估计是没有吃瘦肉精，所以才那么肥吧！南京大排档几乎都是要排队的，不过现在有app，你可以在网上提前预约。"
+          },
+          {
+            "record_id": "zh-00176",
+            "label": "Negative",
+            "similarity": 0.1412,
+            "text": "一共去了三次 南京大排档在我心中打上了大叉子 也不知道为什么老是这么多人。价格只能说是一般 稍微还有些贵。味道其实还是可以的。但环境跟服务真是不敢恭维。尤其是服务  每次叫服务员都得扯着嗓子喊 还不一定有服务员搭理你。我去别的餐厅 一招手 服务员就过来。差距太大了吧。而且 结账的时候还给我算错账 多收了钱 虽然后来重新算对了 但也会让顾客心里不顺畅吧。这三次吃南京大排档 都是陪朋友来吃的 而每次都让我不满意 三家不同的分店 我觉得我以后再也不会再去了。"
+          },
+          {
+            "record_id": "zh-02984",
+            "label": "Positive",
+            "similarity": 0.1237,
+            "text": "因为去南京旅游，我俩在南京吃的大排档，回北京后就一直念念不忘，上大众搜了个离家最近的店，打车前往，到地儿了还不知道怎么上楼，也是醉了。\\\\n\\\\n整体装修都是同样风格，没有什么说的。\\\\n\\\\n这次来，就是冲着盐水鸭和美龄粥来的，但是怎么说呢，有些失望，可能北京都是这样的吧。\\\\n\\\\n美龄粥，很南京比起来，里面的山药和百合实在是少之又少，真心可以惊叹到底是怎样的厨子这么为公司着想。\\\\n\\\\n盐水鸭不错，味道什么的都一样，也是唯一吃完的菜。\\\\n\\\\n糖藕，我真是醉了，上来的是嘛玩玩啊，糖浆分布太不均匀了，下面的藕片基本上没有味儿，上面的又齁甜，实在是不忍直视。\\\\n\\\\n炸糕，不错，外面像"
+          },
+          {
+            "record_id": "zh-09455",
+            "label": "Positive",
+            "similarity": 0.1182,
+            "text": "小长假的时候家里人来上海玩，想吃一些特色小吃，正好在人民广场附近，就想到了这里。城隍庙也去过几次，总感觉小吃很少不是吃东西的地方，和回民街完全不能比。南京大排档倒是正合我意，都是很小份也很有特色的南京小吃。\\\\r\\\\n\\\\r\\\\n【位置】，南京西路，人民广场那里的世茂商都三楼，饭点人还是很多的，最好能够提前在大众点评上面排号，很方便。\\\\r\\\\n【环境】古色古香的样子，桌椅也都是八角桌和长凳，服务员的打扮也很复古。\\\\r\\\\n【菜品】最喜欢的就是这里的【盐水鸭】，每次必点，非常正宗好吃，小小的一份，鸭子处理的也非常好，肉很嫩，也不肥，很好吃。【美龄粥】是男朋友的最爱，感觉是大米粥里面掺了豆浆，"
+          },
+          {
+            "record_id": "zh-03787",
+            "label": "Positive",
+            "similarity": 0.1088,
+            "text": "姐姐们要聚餐，一直想着带他们去新鲜的地方，每次都要有新意。上个月去了南京西路店，感觉很有特色，于是今个推荐他们去龙之梦店。真的是爆棚，大家记得提前预定位子就免去排队之苦。邻近表演区只有四张大圆桌，人多的话，一定要提前预约。点菜、上菜速度都相当快，如果第一次去随便点，每样菜都好吃，每个都可口。特别推荐美龄粥，香甜、丝滑；土锅小公鸡，锅边配的烧饼香脆味美，鸡肉多汁鲜嫩；鸭肉汤包，没有鸭骚味，肉汁鲜美；"
+          }
+        ]
+      }
+    ]
+  },
+  "neighbour_agreement": {
+    "es": 0.5791,
+    "zh": 0.499
+  },
+  "mean_top1_similarity": {
+    "es": 0.2141,
+    "zh": 0.1262
+  },
+  "cross_language_mean_similarity": 4e-06,
+  "vocabulary_by_language": {
+    "zh": 45378,
+    "es": 14622
+  }
+}
