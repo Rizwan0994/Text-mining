@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Multilingual Sentiment Analysis and Analytical Dashboard</title>
+<style>
+@font-face { font-family: Figtree; src: url('../app/assets/fonts/Figtree-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: Figtree; src: url('../app/assets/fonts/Figtree-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: Figtree; src: url('../app/assets/fonts/Figtree-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: Figtree; src: url('../app/assets/fonts/Figtree-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../app/assets/fonts/NotoSansSC-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Noto Sans SC'; src: url('../app/assets/fonts/NotoSansSC-SemiBold.ttf'); font-weight: 600; }
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: Figtree, 'Noto Sans SC', sans-serif; color: #14162B; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+h1 { font-size: 30pt; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 8pt; }
+h2 { font-size: 17pt; letter-spacing: -0.01em; margin: 26pt 0 8pt; padding-top: 6pt; border-top: 2px solid #2433D6; break-after: avoid; }
+h3 { font-size: 12pt; margin: 16pt 0 5pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+a { color: #2433D6; text-decoration: none; word-break: break-all; }
+code { font-family: 'JetBrains Mono', Consolas, 'DejaVu Sans Mono', monospace; font-size: 8.8pt; background: #F4F5FA; padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; break-inside: auto; }
+th { text-align: left; color: #5A5F78; font-weight: 600; border-bottom: 1.2px solid #14162B; padding: 4pt 6pt; vertical-align: bottom; }
+td { border-bottom: 1px solid #E4E6EF; padding: 4pt 6pt; vertical-align: top; }
+tr { break-inside: avoid; }
+table.narrow { width: auto; min-width: 60%; }
+table.samples td:last-child, table.sim td:last-child { font-size: 8.6pt; }
+table.models td:first-child { white-space: nowrap; }
+figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figure img[src*='screenshots'] { border: 1px solid #E4E6EF; border-radius: 4px; }
+figcaption { font-size: 8.8pt; color: #5A5F78; margin-top: 4pt; text-align: left; }
+.two { display: flex; gap: 14pt; } .two figure { flex: 1; }
+.note { font-size: 8.8pt; color: #5A5F78; }
+.zh { font-family: 'Noto Sans SC', Figtree, sans-serif; }
+pre { font-family: 'JetBrains Mono', Consolas, 'DejaVu Sans Mono', 'Noto Sans SC', monospace; font-size: 7.8pt; line-height: 1.4;
+       background: #F4F5FA; border-left: 3px solid #2433D6; padding: 7pt 9pt; white-space: pre-wrap; break-inside: avoid; margin: 0 0 10pt; font-variant-ligatures: none; }
+pre.tree { border-left-color: #C5C9DA; }
+.excerpt { break-inside: avoid; }
+.code-title { font-weight: 600; margin: 10pt 0 3pt; } .code-title span { font-weight: 400; color: #5A5F78; }
+.err { border-left: 3px solid #E0533D; padding: 2pt 0 2pt 10pt; margin: 0 0 10pt; break-inside: avoid; }
+.quote { color: #5A5F78; font-size: 9.2pt; }
+ol.refs li { margin-bottom: 4pt; font-size: 9.5pt; }
+.cover { height: 255mm; position: relative; break-after: page; padding-top: 70mm; }
+.cover .band { position: absolute; top: 0; left: 0; width: 100%; height: 52mm; background: #2433D6; }
+.cover .course { color: #2433D6; font-weight: 600; font-size: 12pt; margin-bottom: 10pt; }
+.cover .sub { font-size: 15pt; color: #5A5F78; margin-bottom: 30pt; }
+.cover-table { width: 70%; font-size: 10.5pt; } .cover-table th { border: none; border-bottom: 1px solid #E4E6EF; width: 36%; color: #5A5F78; vertical-align: top; }
+.students { width: 100%; font-size: 11pt; margin-top: 24pt; }
+</style></head>
+<body>
+
+<section class="cover">
+  <div class="band"></div>
+  <p class="course">1. Cover page &middot; Text Mining semester project report</p>
+  <h1>Multilingual Sentiment Analysis and Analytical Dashboard</h1>
+  <p class="sub">Spanish and Chinese restaurant reviews</p>
+  <table class="cover-table"><tbody>
+    <tr><th>Group number</th><td>____</td></tr>
+    <tr><th>Instructor</th><td>____</td></tr>
+    <tr><th>Submission date</th><td>____</td></tr>
+    <tr><th>Source code</th><td>https://github.com/Rizwan0994/Text-mining</td></tr>
+  </tbody></table>
+  <table class="students"><thead><tr><th>Student</th><th>Roll number</th><th>Section</th></tr></thead>
+  <tbody><tr><td>Student 1 name</td><td>____</td><td>____</td></tr><tr><td>Student 2 name</td><td>____</td><td>____</td></tr></tbody></table>
+</section>
+
+<h2>2. Problem statement</h2>
+<p><b>Domain.</b> Online restaurant reviews. Diners describe food, service, prices and atmosphere in free
+text and add a 1-5 star rating. Restaurants, food-delivery platforms and tourism offices receive these
+reviews in many languages.</p>
+<p><b>Problem.</b> A restaurant group or a platform team that operates in Spain and in China cannot read
+thousands of Spanish and Chinese reviews by hand, and the star rating alone does not explain <i>why</i>
+customers are unhappy or how opinions differ between the two markets. Reviews must be grouped automatically
+into Negative, Neutral and Positive, and the language-specific patterns behind them must be visible.</p>
+<p><b>Intended users and decisions.</b> Customer-experience and marketing analysts. The dashboard supports
+decisions such as: which recurring complaints (price, waiting time, staff) to address first in each market;
+which incoming reviews to route to a manager because they are negative; whether a single multilingual
+classifier is accurate enough to monitor both markets, and where it is unreliable (Neutral reviews).</p>
+<p><b>Purpose of the system.</b> An offline analytical system that collects real reviews in two languages,
+cleans and explores them, represents them with TF-IDF, trains and compares four sentiment models, and presents
+the actual results in a desktop dashboard that can also classify new text.</p>
+
+<h2>3. Objectives</h2>
+<ol>
+<li>Collect real, labelled restaurant reviews in Spanish and Chinese (Mandarin) from identifiable sources and
+document their origin, fields, labels and missing values.</li>
+<li>Clean the text (missing, duplicate and irrelevant records, encoding, links, punctuation, accents) while
+keeping negations, and explore it per language.</li>
+<li>Tokenise both languages, build a TF-IDF representation, report the top terms and demonstrate cosine
+similarity between reviews.</li>
+<li>Train and tune four classifiers (Multinomial Naive Bayes, Logistic Regression, Linear SVM, Random Forest)
+with a train/validation/test strategy that avoids leakage, and compare them with accuracy, precision, recall,
+F1, macro F1 and confusion matrices, overall and per language.</li>
+<li>Build an offline desktop dashboard that shows the dataset, the text analytics, the sentiment analytics, the
+model evaluation and the written findings, and classifies user-entered text with all four models.</li>
+</ol>
+<h2>4. Data sources and description</h2>
+<h3>4.1 Sources</h3>
+<table class=''><thead><tr><th></th><th>Spanish</th><th>Chinese (Mandarin)</th></tr></thead><tbody><tr><td>Dataset</td><td>TripAdvisor Restaurant Reviews v2.0.0, Gijón (Spain) city file (Pérez-Núñez, Blanco, Bolón-Canedo &amp; Remeseiro, 2025)</td><td>ASAP: Chinese restaurant reviews from the Dianping app (Bu et al., NAACL 2021)</td></tr><tr><td>Original website</td><td>TripAdvisor (tripadvisor.com / tripadvisor.es)</td><td>Dianping (dianping.com), Meituan's review app</td></tr><tr><td>Download URL</td><td><a>https://doi.org/10.5281/zenodo.14622324</a><br>file Gijón.zip, MD5 1f43c25c039625073eb4139c4e455def</td><td><a>https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/train.csv</a><br><a>https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/dev.csv</a><br><a>https://raw.githubusercontent.com/Meituan-Dianping/asap/master/data/test.csv</a></td></tr><tr><td>Per-review URL</td><td>Kept: every Spanish record has its public TripAdvisor review page in <code>source_url</code></td><td>Not published in ASAP; the review id is kept in <code>source_review_id</code></td></tr><tr><td>Review period</td><td>2008-01-01 to 2023-09-05</td><td>Not published (collected for the NAACL 2021 paper)</td></tr><tr><td>Licence</td><td>Creative Commons Attribution 4.0 (CC BY 4.0)</td><td>Apache License 2.0</td></tr><tr><td>Records in release</td><td>82,142 (all languages), 78,790 in Spanish</td><td>46,730</td></tr></tbody></table>
+<p><b>Collection date and method.</b> Both releases were downloaded on 2026-12-05 (UTC) by
+<code>src/collect_data.py</code>: the Chinese CSV files over HTTPS from the authors' GitHub repository, the
+Spanish file from Zenodo (checked against the published MD5). The script records the date, URLs, sizes and
+SHA-256 checksums in <code>data/raw/collection_log.json</code>.</p>
+<p><b>Website restrictions and terms.</b> The terms of use of both TripAdvisor and Dianping forbid automated
+scraping, so no website was scraped. We use the research releases that the dataset authors published for
+academic use under open licences (CC BY 4.0 and Apache 2.0), and we cite them. <b>Privacy:</b> TripAdvisor user
+ids and image links were not kept and the <code>users.pkl</code> file was never opened; ASAP contains no user
+information. Review texts are public opinions about businesses.</p>
+
+<h3>4.2 Sampling and size</h3>
+<p>Both platforms are dominated by positive reviews
+(71% of Spanish and
+79% of Chinese reviews are 4-5 stars). To give
+the models enough Negative and Neutral examples and to keep the two languages comparable, at most
+3,400 reviews per sentiment group and language were drawn at random (seed 42). Only reviews tagged
+<code>es</code> were used from the Gijón file (3,352 reviews in English,
+French and other languages were excluded).</p>
+<table class='narrow'><thead><tr><th>Star rating</th><th>Spanish (full release)</th><th>Chinese (full release)</th><th>Label</th></tr></thead><tbody><tr><td>1 star</td><td>8,874</td><td>1,535</td><td>Negative</td></tr><tr><td>2 stars</td><td>4,988</td><td>1,597</td><td>Negative</td></tr><tr><td>3 stars</td><td>9,025</td><td>6,742</td><td>Neutral</td></tr><tr><td>4 stars</td><td>21,033</td><td>16,963</td><td>Positive</td></tr><tr><td>5 stars</td><td>34,870</td><td>19,893</td><td>Positive</td></tr></tbody></table>
+<p>Records per language: <b>10,200 Spanish</b> and <b>9,932
+Chinese</b> raw records; after cleaning <b>10,198</b> and <b>9,924</b>
+(20,122 in total).</p>
+
+<h3>4.3 Fields</h3>
+<table class=''><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>record_id</code></td><td>Our id: <code>es-00000</code> or <code>zh-00000</code></td></tr><tr><td><code>language</code></td><td><b>Language field</b>: <code>es</code> Spanish or <code>zh</code> Chinese, set for every record</td></tr><tr><td><code>text</code></td><td><b>Original text field</b>. Spanish: review title + text (title dropped when it only repeats the start of the text, 221 cases). Chinese: review text</td></tr><tr><td><code>rating</code></td><td>Star rating 1-5 (TripAdvisor stores 10-50, divided by 10)</td></tr><tr><td><code>label</code></td><td>Sentiment derived from the rating (clean dataset)</td></tr><tr><td><code>source_review_id</code>, <code>restaurant_id</code>, <code>review_date</code>, <code>source_url</code>, <code>source_file</code></td><td>Metadata for provenance</td></tr><tr><td><code>text_clean</code>, <code>tokens</code>, <code>n_chars</code>, <code>n_tokens</code>, <code>split</code></td><td>Added by cleaning (clean dataset only)</td></tr></tbody></table>
+<p><b>Missing values.</b> No record has missing text, rating or label. Metadata is missing by design for
+Chinese: <code>restaurant_id</code> and <code>review_date</code> are empty for all 9,932
+Chinese records because ASAP does not publish them. ASAP also includes 18 aspect-level labels, which were not
+used.</p>
+
+<h3>4.4 Labels</h3>
+<p>Labels were not annotated by hand; they are obtained from the reviewer's own star rating with one rule for
+both languages: <b>1-2 stars = Negative, 3 stars = Neutral, 4-5 stars = Positive</b>. Negative means the
+reviewer was dissatisfied overall, Neutral means a mixed or average experience, Positive means satisfied. The
+same definitions are used in training, evaluation and the dashboard. Quality check: we read the misclassified
+test reviews (section 6.6) and found that some ratings disagree with the text, so the labels contain some
+noise.</p>
+<p><b>Class distribution after cleaning</b></p>
+<table class='narrow'><thead><tr><th>Class</th><th>Spanish</th><th>Chinese</th><th>Total</th></tr></thead><tbody><tr><td>Negative</td><td>3,399</td><td>3,130</td><td>6,529</td></tr><tr><td>Neutral</td><td>3,399</td><td>3,398</td><td>6,797</td></tr><tr><td>Positive</td><td>3,400</td><td>3,396</td><td>6,796</td></tr></tbody></table>
+<h3>4.5 Sample records (one per star rating and language)</h3>
+<table class='samples'><thead><tr><th>Record</th><th>Language</th><th>Stars</th><th>Label</th><th>Text</th></tr></thead><tbody><tr><td>es-00003</td><td>Spanish</td><td>1</td><td>Negative</td><td><span class='es'>Una tomadura de pelo. No merece la pena. Es un clavazo. Carísimo, quieren ser elitistas y lo consiguen, no vale mas que para pijolindos que quieran aparentar o …</span></td></tr><tr><td>es-00009</td><td>Spanish</td><td>2</td><td>Negative</td><td><span class='es'>Servicio?¿dónde?. Teníamos reserva, pues sin ella parece ser que no es posible cenar. En la barra nos atendieron tarde, mal y nunca. Una joven que debía ser su …</span></td></tr><tr><td>es-00005</td><td>Spanish</td><td>3</td><td>Neutral</td><td><span class='es'>lo unico bueno, la rubia con mechas, que citaron por ahí. como digo lo único bueno la camarera rubia que está como un auténtico queso, pequeñita pero preciosa y…</span></td></tr><tr><td>es-00004</td><td>Spanish</td><td>4</td><td>Positive</td><td><span class='es'>Buen marisco cantabrico a buen precio. Tasca donde rige el buen ambiente, servicio y buen producto del mar</span></td></tr><tr><td>es-00002</td><td>Spanish</td><td>5</td><td>Positive</td><td><span class='es'>Calidad. Mucha calidad en todas las materias primas y unas raciones más que abundantes. Puedes pedir marisco, estará muy bueno y el precio será adecuado. Es rec…</span></td></tr><tr><td>zh-00055</td><td>Chinese</td><td>1</td><td>Negative</td><td><span class='zh'>20个人点了30多个菜真不知道在吃什么东西，湖锦真是越来越稀烂，菜品少的可怜味道还不如微博推荐的小馆子，分量比小南国这种地方还少，最可怕的是连炸臭干子这种没技术含量的东西是四块钱一块，不是一份，再也不会去吃了，垃圾死点评说好的是自己饭店的员工吧。</span></td></tr><tr><td>zh-02450</td><td>Chinese</td><td>2</td><td>Negative</td><td><span class='zh'>只有菜品是5.9折，量足，味道很好，装修有四川老火锅的特点，桌子矮配上大板凳。附近停车不便，交通不便，但是这些都值得克服，首选火锅地点。 酥肉再炸一会啊。牛肚，黄喉，百叶符合重庆人标准。 ------------------------------------12月再去以后的分界线-------------------…</span></td></tr><tr><td>zh-00813</td><td>Chinese</td><td>3</td><td>Neutral</td><td><span class='zh'>为了驰名中外的天天海南鸡饭，从牛车水步行来到了这里，据说这是小贩用餐的地方，类似国内档次低一些的美食广场，却没有空调。说实话，条件挺艰苦的，也不是很明亮的感觉。我是特别早饭以后没吃午饭，过了午饭的饭点过来，想着人少些自己也可以饿些。如果不是这样的前提条件，恐怕我在这里吃不下什么东西。</span></td></tr><tr><td>zh-01049</td><td>Chinese</td><td>4</td><td>Positive</td><td><span class='zh'>云南菜（Yúnnán cài）也称滇菜。独特，神秘，多元的民族文化，壮丽的自然景观，大自然赋予了云南永恒的魅力。由三个地区的菜点特色构成。滇东北地区：因接近内地，交通较为便利，与中原交往较多，与四川接壤，其烹调、口味与川菜相似。遗憾没吃到米线…</span></td></tr><tr><td>zh-03759</td><td>Chinese</td><td>5</td><td>Positive</td><td><span class='zh'>好 很好 非常好 每次都来他们家 真的值得推荐 也非常好吃 推荐大家来就是鸡翅锅太辣了。东西太实惠。活动的时候买的，便宜很多。 小排非常不错，有小排，山药，土豆，豆角。 我们前三天就来过一次 哈哈 没事就来这家吃 上个月就来了两次 这个月又来 我们一定要将火锅进行到底 哈哈 最后祝商家生意兴隆 我们还会来的 #血豆腐#…</span></td></tr></tbody></table>
+<p>Submitted files: raw data in <code>data/raw/</code> (<code>spanish_raw.csv</code>, <code>chinese_raw.csv</code>,
+<code>collection_log.json</code>), cleaned data in <code>data/processed/clean_dataset.csv</code> with
+<code>cleaning_report.json</code>.</p>
+<h2>5. Methodology</h2>
+<p>The pipeline is five scripts run in order by <code>python run_pipeline.py</code>; every number in this report
+is produced by them.</p>
+<h3>5.1 Data cleaning</h3>
+<ul>
+<li><b>Encoding:</b> HTML entities are decoded, text is Unicode-normalised (NFKC: full-width Chinese digits and
+Latin letters become standard forms), zero-width and control characters are removed, and literal
+<code>\n</code> sequences found in the ASAP files are replaced by spaces (9,656
+Chinese and 148 Spanish records changed).</li>
+<li><b>Links and noise:</b> URLs, e-mail addresses, @mentions and digits are removed; punctuation, symbols
+and emoji become spaces. Patterns use ASCII classes only, because Chinese has no spaces and a pattern such as
+<code>\S+</code> would swallow the rest of a review.</li>
+<li><b>Lower-casing and accents:</b> Spanish text is lower-cased and accents are removed (<i>también</i> and
+<i>tambien</i> are both written by users); <i>ñ</i> is a separate letter and is kept.</li>
+<li><b>Negations are preserved:</b> they are excluded from the stop-word lists (Spanish <i>no, ni, nunca, sin,
+tampoco, nada, ningún</i>; Chinese 不, 没, 没有, 别, 无, 未, 非) because they reverse sentiment.</li>
+<li><b>Stop words:</b> short custom lists of function words per language, plus very frequent restaurant words
+in Chinese (店 shop, 吃 eat).</li>
+<li><b>Missing text</b> and <b>missing labels</b> are removed (none found).</li>
+<li><b>Irrelevant entries:</b> records whose letters are mostly in another script, Spanish records written in
+English, and records with fewer than 3 tokens after cleaning.</li>
+<li><b>Duplicates:</b> exact duplicates of the cleaned text are removed; if copies had different labels all of
+them would be removed (none found).</li>
+</ul>
+<table class='narrow'><thead><tr><th>Reason</th><th>Spanish</th><th>Chinese</th></tr></thead><tbody><tr><td>Missing text</td><td>0</td><td>0</td></tr><tr><td>Missing or unknown label</td><td>0</td><td>0</td></tr><tr><td>Wrong script</td><td>0</td><td>2</td></tr><tr><td>English text in spanish</td><td>0</td><td>0</td></tr><tr><td>Too short</td><td>1</td><td>0</td></tr><tr><td>Duplicate conflicting label</td><td>0</td><td>0</td></tr><tr><td>Duplicate</td><td>1</td><td>6</td></tr><tr><td><b>Total removed</b></td><td><b>2</b></td><td><b>8</b></td></tr></tbody></table>
+<h3>5.2 Tokenisation and language handling</h3>
+<p>Spanish separates words with spaces and is tokenised with a regular expression for Latin words. Chinese has
+no spaces, so the <b>jieba</b> word segmenter splits each review into words (for example 服务员 / 很 / 热情). Both
+token streams are stored space-separated so one TF-IDF vectorizer can read them.</p>
+<p><b>Multilingual strategy: joint representation, no translation.</b> Both languages are represented jointly
+in one TF-IDF space and one classifier per model type is trained on both. Because Chinese characters and
+Latin words never coincide, the vocabulary splits into 14,671 Spanish and
+45,329 Chinese features, and the mean cosine similarity between a Spanish and
+a Chinese review is 0.000003. In practice the joint model behaves like two
+separate models sharing one file, which keeps the dashboard simple (one vectorizer, four model files) and
+allows language-wise evaluation. Translation into a common language was not used: the dashboard must work
+offline, machine translation for Chinese reviews would need an online service or a large model, and
+translation changes meaning in ways that matter for sentiment (for example 不错, literally "not wrong", means
+"good", and Spanish <i>no está mal</i> would be translated with a negation).</p>
+<h3>5.3 Exploratory analysis</h3>
+<p><code>src/eda.py</code> computes counts per language and class, text length in characters and tokens,
+word frequencies per language and class, and the share of reviews that contain a negation word; results are in
+<code>outputs/metrics/eda_summary.json</code> and <code>outputs/figures/</code>.</p>
+<h3>5.4 TF-IDF representation</h3>
+<p>Term frequency-inverse document frequency weights a term by how often it occurs in a review and how rare it
+is across reviews, so words such as <i>comida</i> or 味道 that occur everywhere get low weight and distinctive
+words get high weight. Settings: unigrams and bigrams (bigrams keep pairs such as <i>no volveremos</i> and
+不 好吃), <code>min_df=2</code>, <code>max_df=0.9</code>, sublinear term frequency,
+at most 60,000 features, L2-normalised vectors. <b>The vectorizer is fitted on the training
+split only</b> and then applied to validation and test, so no vocabulary or IDF statistics leak from the
+evaluation data.</p>
+<h3>5.5 Cosine similarity</h3>
+<p>Because the vectors are L2-normalised, the cosine similarity of two reviews is the dot product of their
+TF-IDF vectors (1 = same weighted words, 0 = no shared terms). <code>src/tfidf_similarity.py</code> finds, for
+test reviews, the most similar training reviews, and the dashboard does the same for any text typed by the
+user.</p>
+<h3>5.6 The four models</h3>
+<p>All four models use the same features: the 60,000-dimensional TF-IDF vectors of section 5.4.</p>
+<table class='models'><thead><tr><th>Model</th><th>How it works</th><th>Why it was selected</th><th>Tuned hyper-parameter</th></tr></thead><tbody><tr><td><b>Multinomial NB</b></td><td>A probabilistic model that applies Bayes&#x27; rule and assumes words are independent given the class. It estimates how likely each TF-IDF term is under Negative, Neutral and Positive reviews.</td><td>Fast, strong baseline for text; works well with many sparse features and few examples per word.</td><td>alpha (additive smoothing)</td></tr><tr><td><b>Logistic Regression</b></td><td>A linear model that learns one weight per term and class and turns the weighted sum into class probabilities with the softmax function. Class weights are balanced.</td><td>Usually the strongest linear text classifier, gives probabilities and interpretable word weights.</td><td>C (inverse regularisation strength)</td></tr><tr><td><b>Linear SVM</b></td><td>A linear support vector machine that finds the hyperplanes with the widest margin between classes (one-vs-rest for three classes). Class weights are balanced.</td><td>Designed for high-dimensional sparse data such as TF-IDF; robust to many irrelevant features.</td><td>C (penalty for margin violations)</td></tr><tr><td><b>Random Forest</b></td><td>An ensemble of 300 decision trees, each trained on a bootstrap sample with a random subset of features; the forest votes. Class weights are balanced per bootstrap sample.</td><td>A non-linear model that can capture word interactions; a useful contrast to the three linear models.</td><td>min_samples_leaf (tree depth control); n_estimators=300, max_features=&#x27;sqrt&#x27;</td></tr></tbody></table>
+<h3>5.7 Training, validation and testing</h3>
+<p>The cleaned data was split once, stratified by language and label, into <b>70% training
+(14,085), 15% validation (3,018) and 15% test
+(3,019)</b>. Each candidate setting was trained on the training split and scored on
+the validation split by macro F1; the best setting per model was kept, and the overall best model was chosen
+by validation macro F1. Only then were all four final models evaluated once on the test split, which was never
+used for any choice.</p>
+<table class='models'><thead><tr><th>Model</th><th>Validation macro F1 for each candidate</th><th>Selected</th></tr></thead><tbody><tr><td>Multinomial NB</td><td>alpha=0.3: 0.733, alpha=1.0: 0.738, alpha=2.0: 0.737, alpha=4.0: 0.739, alpha=8.0: 0.736</td><td>alpha=4.0</td></tr><tr><td>Logistic Regression</td><td>C=0.25: 0.741, C=0.5: 0.745, C=1.0: 0.744, C=4.0: 0.734</td><td>C=0.5</td></tr><tr><td>Linear SVM</td><td>C=0.03: 0.729, C=0.05: 0.733, C=0.1: 0.737, C=0.3: 0.737</td><td>C=0.1</td></tr><tr><td>Random Forest</td><td>min_samples_leaf=1: 0.717, min_samples_leaf=3: 0.719, min_samples_leaf=5: 0.711</td><td>min_samples_leaf=3</td></tr></tbody></table>
+<h3>5.8 Evaluation</h3>
+<p>Accuracy, macro-averaged precision, recall and F1, weighted F1, per-class precision/recall/F1 and confusion
+matrices are computed on the test split, overall and separately for Spanish and Chinese. <b>Macro F1</b> is the
+main metric because it weights the three classes equally, so a model cannot score well by ignoring the hardest
+class.</p>
+<h2>6. Results and discussion</h2>
+<h3>6.1 Exploratory analysis</h3>
+<figure><img src='../outputs/figures/eda_sentiment_by_language.png' style='width:80%'><figcaption>Figure 1. Class distribution per language after sampling and cleaning.</figcaption></figure>
+<figure><img src='../outputs/figures/eda_text_length.png' style='width:100%'><figcaption>Figure 2. Review length in tokens per language and median length per class.</figcaption></figure>
+<p><b>Length.</b> Chinese reviews are much longer than Spanish ones (median 103
+against 30 tokens). In Spanish, dissatisfied customers write more: the median
+negative review has 37 tokens and the median positive one
+24. In Chinese the length barely changes with sentiment
+(106, 102 and 102).</p>
+<div class="two"><figure><img src='../outputs/figures/eda_top_words_es.png' style='width:100%'><figcaption>Figure 3a. Most frequent Spanish tokens.</figcaption></figure>
+<figure><img src='../outputs/figures/eda_top_words_zh.png' style='width:100%'><figcaption>Figure 3b. Most frequent Chinese tokens.</figcaption></figure></div>
+<p><b>Common terms.</b> The Spanish vocabulary has 24,221 distinct tokens and the
+Chinese one 62,206. In both languages the most frequent words are about the food
+(<i>comida</i>, 味道), quality and price (<i>calidad, precio</i>) and service (<i>servicio</i>, 服务员), and a
+negation is among the top two words (<i>no</i>; 不).</p>
+<figure><img src='../outputs/figures/eda_negation_share.png' style='width:75%'><figcaption>Figure 4. Share of reviews with at least one negation word, per class.</figcaption></figure>
+<p><b>Negations.</b> In Spanish a negation appears in 90% of negative reviews but only
+49% of positive ones, a strong signal that justifies keeping negations. In Chinese the
+signal is weaker (98% against 84%) because long reviews almost
+always contain 不 or 没 somewhere, often in positive expressions such as 不错 (good).</p>
+
+<h3>6.2 Top TF-IDF terms</h3>
+<div class="two"><figure><img src='../outputs/figures/tfidf_top_terms_es.png' style='width:100%'><figcaption>Figure 5a. Highest mean TF-IDF weight, Spanish training reviews.</figcaption></figure>
+<figure><img src='../outputs/figures/tfidf_top_terms_zh.png' style='width:100%'><figcaption>Figure 5b. Highest mean TF-IDF weight, Chinese training reviews.</figcaption></figure></div>
+<table class='narrow'><thead><tr><th>Language</th><th>Negative reviews</th><th>Positive reviews</th></tr></thead><tbody><tr><td>Spanish</td><td><span class='es'>no, ni, comida, mal, sin, nada, servicio, mala</span></td><td><span class='es'>comida, buena, calidad, buen, excelente, precio, recomendable, no</span></td></tr><tr><td>Chinese (Mandarin)</td><td><span class='zh'>不, 还, 服务员, 没有, 没, 菜, 很, 好</span></td><td><span class='zh'>很, 不错, 好, 味道, 好吃, 还, 感觉, 不</span></td></tr></tbody></table>
+<p>Per class, negative Spanish reviews are dominated by <i>no, ni, mal, sin, nada</i> and positive ones by
+<i>buena, calidad, excelente</i>; in Chinese, negative reviews by 不, 没有, 服务员 (complaints about staff)
+and positive ones by 很, 不错, 好吃 (very, good, tasty).</p>
+
+<h3>6.3 Cosine similarity</h3>
+<p><b>Spanish query</b> (es-09709, Negative): <span class='es'>Pesimo. Muy pésimo. A los camareros les falta sangre y sus dones d gentes brilla por su sombra. La textura de las croquetas de Cabrales con grumos y poco apetecibles. Espero q la cocinera deje de pele…</span></p><table class='sim'><thead><tr><th>Cosine</th><th>Label</th><th>Most similar training reviews</th></tr></thead><tbody><tr><td>0.157</td><td>Negative</td><td><span class='es'>Carne cruda. Si vas a tomar una cerveza puede que este bien el sitio pero si vas a cenar una hamburguesa tranquilamente mejor no vayas. Sitio en el qu…</span></td></tr><tr><td>0.141</td><td>Positive</td><td><span class='es'>muy buena fabada. fuimos a comer: fabada, carne de jabalí, croquetas de cabrales, sangría de sidra ; raciones abundantes y si te quedabas con hambre, …</span></td></tr><tr><td>0.134</td><td>Neutral</td><td><span class='es'>Un buen Gallego. La comida bastante rica, las croquetas de Cabrales muy ricas, el pulpo estaba bueno, los pimientos ricos, pero ninguno picaba.</span></td></tr><tr><td>0.129</td><td>Positive</td><td><span class='es'>Buen logar para el cachopo!. Un gran restaurante, lo único que no nos gustaron fueron las croquetas de cabrales, que tenía toda la pinta de ser congel…</span></td></tr><tr><td>0.127</td><td>Neutral</td><td><span class='es'>buenas lugar. Al principio muy bien, aunque se escuchaban los ruidos de la cocina sobretodo cuando parecia que cortaban carne a machete. Lo mejor las …</span></td></tr></tbody></table><p><b>Chinese (Mandarin) query</b> (zh-01193, Negative): <span class='zh'>今天又有得饮啦，是親友要娶新抱了。婚就是番禺十八海鲜酒家 ，本酒家在市桥南郊。三号地铁在百越广场乘坐番5号车到新涌市场下，过了路向前行约400就是了。都算易找。酒家门前是个仃车场，依傍着是金业别墅，交通可算方便。酒家楼下设有抽烟区摆设着小枱，还有河流似鱼池，小桥流水，小艇布局很有鱼米之乡的格局。经过楼梯直上二楼。哇二楼大厅大，装修都可以，还可以摆上婚宴叁十桌宴。旁边还有厢房添。宴席开始了，菜式来了…</span></p><table class='sim'><thead><tr><th>Cosine</th><th>Label</th><th>Most similar training reviews</th></tr></thead><tbody><tr><td>0.100</td><td>Neutral</td><td><span class='zh'>10月14日去的，点了半只葱油鸡、一条西江边鱼、鼓汁蒸霸王花、4只大罗氏虾，一共四个菜，两支饮料，两人吃。好的，以下来评论一下菜式：1、葱油鸡味道可以，半只两人够吃 ，味道偏咸和油多了点，总体可以。2、一斤二两的西江边鱼，臭泥臭电油味。3、鼓汁蒸霸王花，超级难吃，超级难吃，超级难吃，重要的说三遍。4…</span></td></tr><tr><td>0.095</td><td>Neutral</td><td><span class='zh'>位于番禺区桥南街市良路9号(近金业别墅正门)，地方算数比较好找的，刚好在转弯角的位置！这旺十八海鲜酒家，别具格调，装修奢华、大气、时尚、温馨、浪漫。绝对是婚庆、宴会的必然之选！对于番禺的人士来说且交通便利。位置适中。但对于广州的朋友来说，路程相对有点远，而且位置属于比较偏！这里的海鲜是最出名的，店名…</span></td></tr><tr><td>0.087</td><td>Neutral</td><td><span class='zh'>这间店在同德开了很久了，那时候也算是间不算的酒店，随着同德的不断开发和发展，酒店已是林林种种，到处开花了，现在不觉是什么了，感觉已旧了，但交通方便，多路的公交就在门前。酒楼设在二楼，大厅旁有偏房，不算很大。人多噪杂，枱与枱过密，但点心每天特价便民，不贵，口感也不错，由于太久无相约，聊天之中忘了拍照，…</span></td></tr><tr><td>0.084</td><td>Positive</td><td><span class='zh'>好荣幸抽中海皇酒家的霸王餐哦！该酒家位于吉大钰海环球金融中心的四楼，交通十分便利，坐车到中电大厦或水湾北站，然后走一小段路就可以到了。听海皇的大厨介绍，这里以潮汕菜系为主，菜式讲求色、香、味。今天试食的菜都很漂亮、很精致的！首先推荐的是手打鱼滑，非常滑嫩清甜！还有，用果木火烤的烧鹅皮脆肉嫩多汁，用菠…</span></td></tr><tr><td>0.082</td><td>Negative</td><td><span class='zh'>初到杭州第一个晚上，酒家旁边就是住的友好饭店，六点多下来吃饭，酒家已经人满为患，装修和风格都酷似港式茶餐厅，菜式和价格挂在墙上一目了然，看上去个个都是招牌个个都是经典，价格也不便宜，但在这样都地段就勉强接受了。没想到味道比大排档还不如，东坡肉肥肉分离，分明是两个部位凑在一起。宋嫂鱼羹35，不外婆家杭…</span></td></tr></tbody></table>
+<p><b>Interpretation.</b> The most similar reviews share the specific words of the query (for the Spanish
+example: rude waiters, <i>camareros desagradables</i>), and they usually share its sentiment. Over the whole
+test split, the most similar training review has the same label for 59% of
+Spanish and 50% of Chinese reviews (chance is about 33%). Similarities are
+low in absolute terms (mean best match 0.21 for Spanish and
+0.13 for Chinese) because reviews share few exact words; the long Chinese
+reviews about different dishes and places are matched mainly on topic (wedding banquets, seafood restaurants)
+rather than on sentiment, which is why similarity alone is a weak classifier and trained models are needed.
+Spanish-Chinese similarity is 0.000003 (no shared terms).</p>
+
+<h3>6.4 Model comparison</h3>
+<table class=''><thead><tr><th>Model</th><th>Validation macro F1</th><th>Accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>Macro F1</th><th>Weighted F1</th></tr></thead><tbody><tr><td>Linear SVM</td><td>0.737</td><td>0.750</td><td>0.747</td><td>0.751</td><td>0.749</td><td>0.748</td></tr><tr><td><b>Logistic Regression</b></td><td>0.745</td><td>0.747</td><td>0.747</td><td>0.748</td><td>0.748</td><td>0.747</td></tr><tr><td>Multinomial NB</td><td>0.739</td><td>0.739</td><td>0.740</td><td>0.739</td><td>0.739</td><td>0.738</td></tr><tr><td>Random Forest</td><td>0.719</td><td>0.718</td><td>0.714</td><td>0.720</td><td>0.715</td><td>0.714</td></tr></tbody></table>
+<p class="note">Test split, 3,019 reviews, both languages. The model in bold was selected on the
+validation split.</p>
+<figure><img src='../outputs/figures/model_comparison.png' style='width:100%'><figcaption>Figure 6. Test macro F1 overall and per language.</figcaption></figure>
+<p><b>Best model.</b> Logistic Regression had the highest validation macro F1 (0.745) and
+was selected before the test set was used. On the test split it reaches macro F1 0.748 and
+accuracy 0.747. Linear SVM scores 0.749 on the test split, 0.001 higher; this difference is smaller than the change one could expect from a different random split, so the validation-based choice is kept and the linear models are reported as practically tied.
+Random Forest is clearly the weakest (0.715): each tree sees only a
+few of the 60,000 sparse features, whereas the linear models add up small pieces of evidence
+from every word.</p>
+
+<h3>6.5 Language-wise results and confusion matrices</h3>
+<table class='narrow'><thead><tr><th>Model</th><th>Spanish accuracy</th><th>Spanish macro F1</th><th>Chinese accuracy</th><th>Chinese macro F1</th></tr></thead><tbody><tr><td>Linear SVM</td><td>0.801</td><td>0.798</td><td>0.699</td><td>0.698</td></tr><tr><td>Logistic Regression</td><td>0.797</td><td>0.796</td><td>0.696</td><td>0.698</td></tr><tr><td>Multinomial NB</td><td>0.796</td><td>0.795</td><td>0.680</td><td>0.682</td></tr><tr><td>Random Forest</td><td>0.756</td><td>0.750</td><td>0.680</td><td>0.679</td></tr></tbody></table>
+<p>Every model performs better on Spanish (about 0.80 macro
+F1) than on Chinese (about 0.70). Spanish reviews are short and
+direct; Chinese reviews are long, describe several dishes, prices and service with mixed opinions, and depend
+on word segmentation, which introduces errors.</p>
+<figure><img src='../outputs/figures/confusion_best_model.png' style='width:100%'><figcaption>Figure 7. Confusion matrices of Logistic Regression on the test split (count and share of each true class).</figcaption></figure>
+<table class='narrow'><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Test reviews</th></tr></thead><tbody><tr><td>Negative</td><td>0.81</td><td>0.81</td><td>0.81</td><td>979</td></tr><tr><td>Neutral</td><td>0.65</td><td>0.64</td><td>0.65</td><td>1020</td></tr><tr><td>Positive</td><td>0.78</td><td>0.79</td><td>0.79</td><td>1020</td></tr></tbody></table>
+<p><b>Neutral is the hardest class</b> (F1 0.65 against
+0.81 and 0.79). Of 1,020 Neutral test
+reviews, 159 were predicted Negative and 210 Positive: a 3-star review usually praises one thing
+and criticises another. Opposite errors are rare: 20 Negative reviews predicted Positive and 31
+Positive reviews predicted Negative.</p>
+<figure><img src='../outputs/figures/confusion_all_models.png' style='width:100%'><figcaption>Figure 8. Confusion matrices of all four models (both languages).</figcaption></figure>
+
+<h3>6.6 Incorrect and surprising predictions</h3>
+<div class='err'><p><b>es-00144</b>, Spanish, 5 stars: true <b>Positive</b>, Logistic Regression predicted <b>Negative</b></p><p class='quote es'>No hay mejor sitio para marisco en Gijon. Llevo casi seis años comiendo en restaurantes por Gijon, y podría recomendar buenos sitios de carne y pescado en la ciudad, pero nada como Marinamar para marisco. Los percebes y las navajas están increíbles. Yo no soy …</p><p>The review is full of praise written with negations: "No hay mejor sitio para marisco" (there is no better place for seafood) and "nada como Marinamar" (nothing like Marinamar). A bag-of-words model sees <i>no</i> and <i>nada</i>, two of the strongest negative cues, and cannot tell that they negate a comparison.</p></div><div class='err'><p><b>es-09925</b>, Spanish, 1 star: true <b>Negative</b>, Logistic Regression predicted <b>Positive</b></p><p class='quote es'>Camareros Pasotas. Camareros indolentes, estuve 20 minutos reclamando su atención para ser atendido y pasaron de mi olímpicamente. Un buen lugar para pasar de largo teniendo otros al lado que se desviven en atenciones</p><p>Ironic praise: "Un buen lugar para pasar de largo" (a good place to walk straight past). The words <i>buen lugar</i> are strongly positive on their own; the idiom that turns them into advice to avoid the restaurant is invisible to a bag-of-words model.</p></div><div class='err'><p><b>zh-02306</b>, Chinese (Mandarin), 4 stars: true <b>Positive</b>, Logistic Regression predicted <b>Negative</b></p><p class='quote zh'>去蓬莱旅游，相信了大众点评，结果有种被骗了的感觉，因为我是绝对的内地大济南孩子，海鲜不算太贵但也不便宜。但是这次来这种海边旅游城市真是让我开了眼！！！！！东西又贵又不好吃 来。这里要来一个华丽丽的分割线，虽然对于单纯的这个饭店来说我太不满意。但是相比于好多别的海鲜店还算是比较有良心的。 鲍鱼很大，咸鱼炒饼子虽然就是马步鱼炒饼子，还算好吃。螃蟹相比别家有点贵。但是扇贝拼盘我简直不能忍。我数了下。一共有20个扇贝。！！！很小的生蚝。简直绝了！ 劝大家还是去吃自助吧。这种店太贵了。没什么性价比</p><p>Here the model is arguably right and the label is wrong: the reviewer gave 4 stars but wrote 有种被骗了的感觉 (felt cheated), 又贵又不好吃 (expensive and not tasty) and 太不满意 (very unhappy). Star ratings are a noisy proxy for sentiment.</p></div><div class='err'><p><b>zh-01905</b>, Chinese (Mandarin), 1 star: true <b>Negative</b>, Logistic Regression predicted <b>Positive</b></p><p class='quote zh'>冲着他们家好味道或是听说他们家好吃的想尝试的还是不要吃了……第一次来吃是刚开业没几天的时候……很犹豫的进去吃了…当时感觉很好吃，很惊艳……第二次感觉还是很好吃的……那个时候店人比较少……都是老板娘自己送外卖的，后来又吃了几次，由于店里的生意好了，外卖多了，感觉很忙很乱，菜的味道也没有以前好了，今天吃的时候饭是夹生的，黄焖鸡感觉像家里热的剩菜的感觉，汤粘粘的感觉，不像开始的时候清亮清亮的，，总体是变成不值得特意去吃的东西了，本人是每个月会马鞍山看牙都会特意从人民医院去的，以后应该不回去了，冲着他们家好味道的吃货还是不…</p><p>A 1-star review that tells a story: the first visits were 很好吃，很惊艳 (delicious, amazing), and only later the food got worse. The early praise outweighs the complaint at the end because the model ignores order.</p></div>
+<h3>6.7 Class imbalance, translation and limits of the comparison</h3>
+<p><b>Class imbalance.</b> The platforms are 71-79% positive. Balanced sampling and balanced class weights
+remove this imbalance from training and evaluation, which is why accuracy and macro F1 are almost equal. On the
+natural distribution accuracy would rise (most reviews would be easy positives) but precision for Negative and
+especially Neutral would fall, because more positive reviews would be mistaken for them. Chinese Negative is the
+smallest group (3,130 reviews) because the whole ASAP release only contains
+3,132 negative reviews.</p>
+<p><b>Translation.</b> Not used, so it causes no effects here; section 5.2 explains why and how translation
+could change sentiment.</p>
+<p><b>Limitations of the comparison.</b> One random split and no confidence intervals: the 0.01 differences
+between the linear models are within split-to-split variation. Labels come from star ratings, not from reading
+each review, so part of the measured error is label noise. Hyper-parameter grids are small. The two languages
+come from different platforms and cities, so language differences are mixed with platform differences.</p>
+
+<h3>6.8 Dashboard screenshots</h3>
+<p>Screenshots of the running offline application (section 7); every chart and number is computed when the
+application starts.</p>
+<figure><img src='../report/screenshots/1_dataset_summary.png' style='width:100%'><figcaption>Figure 9. Dataset summary: totals, classes per language, removed records and the review explorer.</figcaption></figure>
+<figure><img src='../report/screenshots/2_text_analytics.png' style='width:100%'><figcaption>Figure 10. Text analytics: word frequencies and top TF-IDF terms by language and class.</figcaption></figure>
+<figure><img src='../report/screenshots/3_sentiment.png' style='width:100%'><figcaption>Figure 11. Sentiment analytics: classification of user-entered text by all four models.</figcaption></figure>
+<figure><img src='../report/screenshots/4_model_evaluation.png' style='width:100%'><figcaption>Figure 12. Model evaluation: comparison table and charts.</figcaption></figure>
+<figure><img src='../report/screenshots/5_findings.png' style='width:100%'><figcaption>Figure 13. Findings: written interpretation computed from the results.</figcaption></figure>
+<h2>7. Desktop application and code</h2>
+<h3>7.1 The offline dashboard</h3>
+<p>A desktop application built with <b>PySide6</b> (Qt for Python) and Matplotlib. It needs no internet
+connection: it reads the saved clean dataset, the saved TF-IDF vectorizer and the four saved model files, and
+computes every table and chart when it starts. Fonts (Figtree, Noto Sans SC for Chinese) and icons (Lucide)
+are bundled so it looks the same on every computer. Start it with <code>python -m app.main</code>.</p>
+<table class=''><thead><tr><th>Section</th><th>What it shows</th></tr></thead><tbody><tr><td>Dataset summary</td><td>Total records, records per language, removed records by reason, sentiment classes per language, and a searchable, filterable table of all reviews</td></tr><tr><td>Text analytics</td><td>Word frequencies and top TF-IDF terms per language and class, review-length distribution, median length by class, and cosine-similarity search for any text</td></tr><tr><td>Sentiment</td><td>Classification of user-entered Spanish or Chinese text by all four models with class scores, language-wise sentiment distribution, negation comparison and star ratings</td></tr><tr><td>Model evaluation</td><td>Comparison table of the four models (overall and per language), macro F1 charts, a labelled confusion matrix for any model and language, per-class interpretation and the list of misclassified test reviews</td></tr><tr><td>Findings</td><td>Written explanation of the main findings, error examples and conclusions, with numbers filled in from the live results</td></tr></tbody></table>
+<h3>7.2 Implementation structure</h3>
+<pre class="tree">Text-mining/
+  run_pipeline.py          runs steps 1-5
+  src/config.py            paths, sources, labels, random seed
+  src/text_utils.py        cleaning, tokenisation, language detection (shared with the app)
+  src/collect_data.py      step 1  data collection
+  src/clean_data.py        step 2  cleaning and train/validation/test split
+  src/eda.py               step 3  exploratory analysis and figures
+  src/train_models.py      step 4  TF-IDF, model selection, test evaluation
+  src/tfidf_similarity.py  step 5  top TF-IDF terms and cosine similarity
+  src/charts.py            chart drawing used by the figures and the app
+  app/main.py              window, navigation       app/backend.py   loads files, computes results
+  app/pages.py             the five pages           app/findings.py  written interpretation
+  data/raw/  data/processed/  models/  outputs/  report/</pre>
+<h3>7.3 Labelled code excerpts</h3>
+<div class='excerpt'><p class='code-title'>Excerpt 1. Cleaning one record <span>(src/text_utils.py)</span></p><pre>def clean_text(text: str, lang: str) -&gt; str:
+    &quot;&quot;&quot;Return the cleaned, human-readable form of a record.&quot;&quot;&quot;
+    text = fix_encoding(text).lower()
+    if lang == &quot;es&quot;:
+        # Accents are written inconsistently in user reviews (&quot;también&quot; /
+        # &quot;tambien&quot;), so they are removed; &quot;ñ&quot; is a separate letter and is kept.
+        text = text.translate(SPANISH_ACCENTS)
+    return strip_noise(text)</pre></div>
+<div class='excerpt'><p class='code-title'>Excerpt 2. Tokenisation for Spanish and Chinese <span>(src/text_utils.py)</span></p><pre>def tokenize(clean: str, lang: str) -&gt; list[str]:
+    &quot;&quot;&quot;Tokenise cleaned text and remove function words.
+
+    Spanish is written with spaces between words, so a regular-expression
+    word tokeniser is used. Chinese has no spaces, so the jieba segmenter is used.
+    &quot;&quot;&quot;
+    if lang == &quot;zh&quot;:
+        tokens = [t.strip() for t in jieba.lcut(clean)]
+        tokens = [t for t in tokens if t and (HAN_RE.search(t) or LATIN_RE.search(t))]
+        return [t for t in tokens if t not in CHINESE_STOPWORDS]
+    tokens = LATIN_WORD_RE.findall(clean)
+    return [t for t in tokens if len(t) &gt; 1 and t not in SPANISH_STOPWORDS]</pre></div>
+<div class='excerpt'><p class='code-title'>Excerpt 3. Leakage-free TF-IDF and model selection on the validation split <span>(src/train_models.py)</span></p><pre>def main():
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    METRICS.mkdir(parents=True, exist_ok=True)
+    df = pd.read_csv(CLEAN_DATASET, encoding=&quot;utf-8&quot;)
+    df[&quot;tokens&quot;] = df[&quot;tokens&quot;].fillna(&quot;&quot;)
+    train, val, test = (df[df[&quot;split&quot;] == s] for s in (&quot;train&quot;, &quot;validation&quot;, &quot;test&quot;))
+
+    vectorizer = TfidfVectorizer(**TFIDF_PARAMS)
+    X_train = vectorizer.fit_transform(train[&quot;tokens&quot;])
+    X_val, X_test = vectorizer.transform(val[&quot;tokens&quot;]), vectorizer.transform(test[&quot;tokens&quot;])
+    joblib.dump(vectorizer, VECTORIZER_FILE, compress=3)
+    print(f&quot;TF-IDF: {X_train.shape[1]:,} features from {X_train.shape[0]:,} training records&quot;)
+
+    selection_rows, chosen = [], {}
+    for name, grid in CANDIDATES.items():
+        best = None
+        for params in grid:
+            start = time.time()
+            model = BUILDERS[name](**params).fit(X_train, train[&quot;label&quot;])
+            score = f1_score(val[&quot;label&quot;], model.predict(X_val), average=&quot;macro&quot;)
+            selection_rows.append({&quot;model&quot;: name, &quot;params&quot;: json.dumps(params), &quot;val_f1_macro&quot;: round(score, 4),
+                                   &quot;train_seconds&quot;: round(time.time() - start, 1)})
+            if best is None or score &gt; best[0]:
+                best = (score, params, model)
+        chosen[name] = best
+        joblib.dump(best[2], MODEL_FILES[name], compress=3)
+        print(f&quot;{name:20s} best validation macro F1 {best[0]:.4f} with {best[1]}&quot;)
+    pd.DataFrame(selection_rows).to_csv(METRICS / &quot;model_selection.csv&quot;, index=False)
+
+    # Model choice uses validation evidence only; the test set is touched after this point.
+    best_model = max(chosen, key=lambda n: chosen[n][0])
+
+    results, predictions = {}, test[[&quot;record_id&quot;, &quot;language&quot;, &quot;label&quot;, &quot;rating&quot;, &quot;text&quot;]].copy()
+    for name, (val_score, params, model) in chosen.items():
+    ...</pre></div>
+<div class='excerpt'><p class='code-title'>Excerpt 4. Cosine similarity search <span>(src/tfidf_similarity.py)</span></p><pre>def nearest(X_query, X_pool, pool: pd.DataFrame, k=5):
+    sims = cosine_similarity(X_query, X_pool).ravel()
+    order = sims.argsort()[::-1][:k]
+    return [{&quot;record_id&quot;: pool.iloc[i][&quot;record_id&quot;], &quot;label&quot;: pool.iloc[i][&quot;label&quot;],
+             &quot;similarity&quot;: round(float(sims[i]), 4), &quot;text&quot;: pool.iloc[i][&quot;text&quot;][:300]} for i in order]</pre></div>
+<div class='excerpt'><p class='code-title'>Excerpt 5. Classifying user text in the dashboard <span>(app/backend.py)</span></p><pre>    def predict(self, text):
+        lang = detect_language(text)
+        if lang is None:
+            return None, None, []
+        clean, tokens = prepare(text, lang)
+        x = self.vectorizer.transform([tokens])
+        rows = []
+        for name, model in self.models.items():
+            label = model.predict(x)[0]
+            if hasattr(model, &quot;predict_proba&quot;):
+                probs = model.predict_proba(x)[0]
+                kind = &quot;probability&quot;
+            else:
+                probs = _softmax(model.decision_function(x)[0])
+                kind = &quot;softmax of SVM scores&quot;
+            classes = list(model.classes_)
+            rows.append({&quot;model&quot;: name, &quot;label&quot;: label,
+                         &quot;scores&quot;: {c: float(p) for c, p in zip(classes, probs)}, &quot;kind&quot;: kind})
+        known = int(x.nnz)
+        return lang, {&quot;tokens&quot;: tokens, &quot;known_features&quot;: known}, rows</pre></div>
+<h3>7.4 Source code and files</h3>
+<p>Complete source code: <b>https://github.com/Rizwan0994/Text-mining</b>. Trained models in <code>models/</code>
+(<code>tfidf_vectorizer.joblib</code> and one file per model), evaluation outputs in
+<code>outputs/metrics/</code> (<code>model_results.json</code>, <code>model_selection.csv</code>,
+<code>test_predictions.csv</code>, <code>eda_summary.json</code>, <code>tfidf_similarity.json</code>),
+figures in <code>outputs/figures/</code>, screenshots in <code>report/screenshots/</code>. The README lists the
+commands to reproduce everything; the random seed is fixed (42), and a second run produced identical
+files.</p>
+<h2>8. Conclusion</h2>
+<p><b>Main findings.</b> 20,122 real restaurant reviews in Spanish and Chinese were collected, cleaned and
+analysed. Chinese reviews are 3.4 times longer than
+Spanish ones; negative Spanish reviews are longer than positive ones; negation words are a strong negative
+signal in Spanish and a weaker one in Chinese. Classical TF-IDF models classify the three sentiment classes
+with macro F1 around 0.75 overall, about 0.80
+for Spanish and 0.70 for Chinese.</p>
+<p><b>Strongest model.</b> Logistic Regression (selected on validation; test macro F1 0.748). Linear SVM and
+Multinomial Naive Bayes are practically as good; Random Forest is clearly weaker.</p>
+<p><b>Strengths.</b> Real, documented and licensed data in two very different languages; one consistent
+labelling rule; a leakage-free evaluation with a held-out test set; language-wise results; a fast, explainable
+model; and an offline dashboard that recomputes every result and classifies new text.</p>
+<p><b>Limitations.</b> Labels from star ratings contain noise; Neutral reviews are inherently ambiguous;
+bag-of-words features miss word order, irony and negated praise; balanced sampling differs from the real
+platform mix; one split without confidence intervals; different platforms per language.</p>
+<p><b>Possible improvements.</b> Negation handling (attach a negation to the following word), character
+n-grams for Chinese to reduce segmentation errors, repeated cross-validation, evaluation on the natural class
+distribution, aspect-level analysis with the ASAP aspect labels, and multilingual transformer models such as
+XLM-RoBERTa for comparison.</p>
+
+<h2>9. References</h2>
+<ol class="refs">
+<li>Bu, J., Ren, L., Zheng, S., Yang, Y., Wang, J., Zhang, F. and Wu, W. (2021). ASAP: A Chinese Review Dataset
+Towards Aspect Category Sentiment Analysis and Rating Prediction. <i>Proceedings of NAACL-HLT 2021</i>,
+pp. 2069-2079. Data: https://github.com/Meituan-Dianping/asap</li>
+<li>Pérez-Núñez, P., Blanco, E., Bolón-Canedo, V. and Remeseiro, B. (2025). <i>TripAdvisor Restaurant Reviews</i>
+(Version 2.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.14622324 (CC BY 4.0)</li>
+<li>Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. <i>Journal of Machine Learning
+Research</i>, 12, 2825-2830.</li>
+<li>Sun, J. jieba: Chinese text segmentation, version 0.42.1. https://github.com/fxsjy/jieba</li>
+<li>Salton, G. and Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. <i>Information
+Processing and Management</i>, 24(5), 513-523.</li>
+<li>Manning, C. D., Raghavan, P. and Schütze, H. (2008). <i>Introduction to Information Retrieval</i>. Cambridge
+University Press (TF-IDF, cosine similarity, Naive Bayes, SVM).</li>
+<li>Breiman, L. (2001). Random Forests. <i>Machine Learning</i>, 45, 5-32.</li>
+<li>McKinney, W. (2010). Data Structures for Statistical Computing in Python (pandas). <i>Proc. SciPy</i>; Harris,
+C. R. et al. (2020). Array programming with NumPy. <i>Nature</i>, 585, 357-362.</li>
+<li>Hunter, J. D. (2007). Matplotlib: A 2D Graphics Environment. <i>Computing in Science &amp; Engineering</i>, 9(3).</li>
+<li>The Qt Company. Qt for Python (PySide6). https://doc.qt.io/qtforpython-6/</li>
+<li>Figtree typeface by Erik Kennedy; Noto Sans SC by Google (SIL Open Font License 1.1). Lucide icons (ISC
+License), https://lucide.dev</li>
+</ol>
+</body></html>

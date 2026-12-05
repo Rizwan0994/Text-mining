@@ -1,0 +1,13 @@
+{
+  "project_title": "Multilingual Sentiment Analysis and Analytical Dashboard",
+  "subtitle": "Spanish and Chinese restaurant reviews",
+  "course": "Text Mining",
+  "group_number": "____",
+  "instructor": "____",
+  "submission_date": "____",
+  "students": [
+    {"name": "Student 1 name", "roll_number": "____", "section": "____"},
+    {"name": "Student 2 name", "roll_number": "____", "section": "____"}
+  ],
+  "repository": "https://github.com/Rizwan0994/Text-mining"
+}
