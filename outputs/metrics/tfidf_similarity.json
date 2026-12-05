@@ -3,11 +3,11 @@
     "es": [
       [
         "no",
-        0.04637
+        0.04627
       ],
       [
         "comida",
-        0.03026
+        0.03033
       ],
       [
         "buena",
@@ -15,71 +15,71 @@
       ],
       [
         "calidad",
-        0.02104
+        0.02126
       ],
       [
         "servicio",
-        0.02046
+        0.02042
       ],
       [
         "precio",
-        0.02013
+        0.02023
       ],
       [
         "sin",
-        0.01941
+        0.0193
       ],
       [
         "sitio",
-        0.01919
+        0.01911
       ],
       [
         "buen",
-        0.01629
+        0.01633
       ],
       [
         "menu",
-        0.01565
+        0.01563
       ],
       [
         "comer",
-        0.01529
-      ],
-      [
-        "restaurante",
-        0.01411
+        0.01521
       ],
       [
         "atencion",
-        0.0141
+        0.01423
       ],
       [
-        "poco",
-        0.01396
+        "restaurante",
+        0.0142
       ],
       [
         "gijon",
-        0.0139
+        0.01403
       ],
       [
         "trato",
-        0.01378
+        0.01377
+      ],
+      [
+        "poco",
+        0.01376
       ],
       [
         "nada",
-        0.01312
+        0.013
       ],
       [
         "pedimos",
-        0.01282
+        0.0129
       ],
       [
-        "bueno",
-        0.01272
+        "local",
+        0.01283
       ],
       [
         "platos",
-        0.01267
+        0.01271
       ]
     ],
     "zh": [
@@ -93,7 +93,7 @@
       ],
       [
         "还",
-        0.02711
+        0.02712
       ],
       [
         "味道",
@@ -113,7 +113,7 @@
       ],
       [
         "感觉",
-        0.02125
+        0.02126
       ],
       [
         "菜",
@@ -121,7 +121,7 @@
       ],
       [
         "服务员",
-        0.01904
+        0.01905
       ],
       [
         "好吃",
@@ -129,15 +129,15 @@
       ],
       [
         "就是",
-        0.01797
+        0.01798
       ],
       [
         "没",
-        0.01679
+        0.0168
       ],
       [
         "多",
-        0.01671
+        0.01672
       ],
       [
         "比较",
@@ -161,7 +161,7 @@
       ],
       [
         "一般",
-        0.01447
+        0.01448
       ]
     ]
   },
@@ -170,151 +170,151 @@
       "Negative": [
         [
           "no",
-          0.06805
+          0.068
         ],
         [
           "ni",
-          0.02488
+          0.02507
         ],
         [
           "comida",
-          0.02476
+          0.02489
         ],
         [
           "mal",
-          0.0228
+          0.02246
         ],
         [
           "sin",
-          0.02112
+          0.02141
         ],
         [
           "nada",
-          0.01906
+          0.0192
         ],
         [
           "servicio",
-          0.01819
+          0.01828
         ],
         [
           "mala",
-          0.01753
+          0.01773
         ],
         [
           "camarero",
-          0.01706
+          0.01672
         ],
         [
           "pedimos",
-          0.01668
+          0.01655
         ],
         [
           "mesa",
-          0.01624
+          0.01604
         ],
         [
           "sitio",
-          0.01539
+          0.01547
         ]
       ],
       "Neutral": [
         [
           "no",
-          0.04795
+          0.0477
         ],
         [
           "comida",
-          0.03331
+          0.03342
         ],
         [
           "buena",
-          0.02705
+          0.02713
         ],
         [
           "precio",
-          0.02372
+          0.02388
         ],
         [
           "servicio",
-          0.0226
+          0.02236
         ],
         [
           "poco",
-          0.02227
+          0.02184
         ],
         [
           "sitio",
-          0.02033
-        ],
-        [
-          "sin",
-          0.01971
+          0.02013
         ],
         [
           "calidad",
-          0.01938
+          0.02011
+        ],
+        [
+          "sin",
+          0.01907
         ],
         [
           "buen",
-          0.01801
+          0.01815
         ],
         [
           "bastante",
-          0.01795
+          0.01773
         ],
         [
           "menu",
-          0.01743
+          0.01745
         ]
       ],
       "Positive": [
         [
           "comida",
-          0.03271
+          0.03267
         ],
         [
           "buena",
-          0.03193
+          0.03182
         ],
         [
           "calidad",
-          0.0286
+          0.02837
         ],
         [
           "buen",
-          0.02696
+          0.02692
         ],
         [
           "excelente",
-          0.0261
+          0.02592
         ],
         [
           "precio",
-          0.02394
+          0.0239
         ],
         [
           "recomendable",
-          0.02328
+          0.02315
         ],
         [
           "no",
-          0.02311
+          0.02314
         ],
         [
           "trato",
-          0.0222
+          0.0223
         ],
         [
           "sitio",
-          0.02184
+          0.02174
         ],
         [
           "gijon",
-          0.02111
+          0.02102
         ],
         [
           "servicio",
-          0.02061
+          0.02063
         ]
       ]
     },
@@ -326,7 +326,7 @@
         ],
         [
           "还",
-          0.02945
+          0.02946
         ],
         [
           "服务员",
@@ -334,11 +334,11 @@
         ],
         [
           "没有",
-          0.02732
+          0.02733
         ],
         [
           "没",
-          0.02501
+          0.02502
         ],
         [
           "菜",
@@ -346,11 +346,11 @@
         ],
         [
           "很",
-          0.02382
+          0.02383
         ],
         [
           "好",
-          0.02016
+          0.02017
         ],
         [
           "味道",
@@ -366,7 +366,7 @@
         ],
         [
           "服务",
-          0.01854
+          0.01855
         ]
       ],
       "Neutral": [
@@ -376,15 +376,15 @@
         ],
         [
           "不",
-          0.02916
+          0.02917
         ],
         [
           "还",
-          0.02908
+          0.02909
         ],
         [
           "味道",
-          0.02749
+          0.0275
         ],
         [
           "不错",
@@ -412,11 +412,11 @@
         ],
         [
           "多",
-          0.01838
+          0.01839
         ],
         [
           "就是",
-          0.01828
+          0.01829
         ]
       ],
       "Positive": [
@@ -438,7 +438,7 @@
         ],
         [
           "好吃",
-          0.02446
+          0.02447
         ],
         [
           "还",
@@ -446,15 +446,15 @@
         ],
         [
           "感觉",
-          0.02166
+          0.02167
         ],
         [
           "不",
-          0.02035
+          0.02036
         ],
         [
           "喜欢",
-          0.01834
+          0.01835
         ],
         [
           "比较",
@@ -466,7 +466,7 @@
         ],
         [
           "就是",
-          0.01676
+          0.01677
         ]
       ]
     }
@@ -475,118 +475,118 @@
     "es": [
       {
         "query": {
-          "record_id": "es-03708",
+          "record_id": "es-09709",
           "label": "Negative",
-          "text": "Personal desagradable. Me hubiese gustado valorar la comida de este local pero los camareros fueron tan desagradables que se me quitaron las ganas de pedir nada, me marché, será por sidrerías?"
+          "text": "Pesimo. Muy pésimo. A los camareros les falta sangre y sus dones d gentes brilla por su sombra. La textura de las croquetas de Cabrales con grumos y poco apetecibles. Espero q la cocinera deje de pelearse con la carne y la trate con algo más de cariño. En mi hamburguesa venía un trozo de carne cruda"
         },
         "neighbours": [
           {
-            "record_id": "es-09769",
+            "record_id": "es-02803",
             "label": "Negative",
-            "similarity": 0.2274,
-            "text": "Asco de camareros. Jamás vi unos camareros tan desagradables, maleducados y con tan malas formas como dos de sus trabajadores. Precios desorbitados"
+            "similarity": 0.1573,
+            "text": "Carne cruda. Si vas a tomar una cerveza puede que este bien el sitio pero si vas a cenar una hamburguesa tranquilamente mejor no vayas. Sitio en el que hay mucho ruido y ademas hay que sentarse en unos taburetes y mesas altas que para comer una hamburguesa es muy incomodo.\nSobre la hamburguesa comen"
           },
           {
-            "record_id": "es-05116",
-            "label": "Negative",
-            "similarity": 0.1623,
-            "text": "De cero. Quería probar este sitio porque me lo recomendaron y viendo que estaba bien puntuada en TripAdvisor me decidí mejor no lo hubiera echo na más entrar como si fuéramos trasparentes nadie nos dijo ni un buenas es más tuvimos que yamat al camarero para que nos pudiera algo ya con esa entrada ya"
+            "record_id": "es-02477",
+            "label": "Positive",
+            "similarity": 0.1413,
+            "text": "muy buena fabada. fuimos a comer: fabada, carne de jabalí, croquetas de cabrales, sangría de sidra ; raciones abundantes y si te quedabas con hambre, podías volver a repetir"
           },
           {
-            "record_id": "es-04485",
-            "label": "Negative",
-            "similarity": 0.1582,
-            "text": "Preferimos McDonald's. Íbamos 4 personas a cenar, primero tomamos un par de sidras, pero viendo el trato del personal se nos quitaron las ganas de cenar. Así que acabamos de tomar nuestras sidras y fuimos a cenar a un McDonald's, allí por lo menos sonríen"
-          },
-          {
-            "record_id": "es-09869",
+            "record_id": "es-05670",
             "label": "Neutral",
-            "similarity": 0.1568,
-            "text": "Buena comida, personal desagradable. Sitio muy bonito, bonitas vistas y muy buena comida.\nServicio mediocre, las chicas podrian ser más amables !"
+            "similarity": 0.1336,
+            "text": "Un buen Gallego. La comida bastante rica, las croquetas de Cabrales muy ricas, el pulpo estaba bueno, los pimientos ricos, pero ninguno picaba."
           },
           {
-            "record_id": "es-07156",
-            "label": "Negative",
-            "similarity": 0.1566,
-            "text": "Desastre. Diosssss como puede haber tantos camareros y ser tan lentos..... El producto bueno peroooo acaba no mereciendo la pena"
+            "record_id": "es-07446",
+            "label": "Positive",
+            "similarity": 0.1294,
+            "text": "Buen logar para el cachopo!. Un gran restaurante, lo único que no nos gustaron fueron las croquetas de cabrales, que tenía toda la pinta de ser congeladas, pero el cachopo nos pareció inmejorable. 4 estrellas!"
+          },
+          {
+            "record_id": "es-03675",
+            "label": "Neutral",
+            "similarity": 0.1268,
+            "text": "buenas lugar. Al principio muy bien, aunque se escuchaban los ruidos de la cocina sobretodo cuando parecia que cortaban carne a machete. Lo mejor las patatas al cabrales"
           }
         ]
       },
       {
         "query": {
-          "record_id": "es-08807",
+          "record_id": "es-08967",
           "label": "Neutral",
-          "text": "Buen sitio para cenar de picoteo.. Sitio recomendable para cenar de picoteo. Tienen gran variedad de raciones. La calidad del producto está muy bien, así como el precio. El local en si no es muy bonito / modernos pero en general está bien el sitio. Recomendable!!"
+          "text": "Correctamente justo.. La comida es muy buena pero con algunas cosas que hacen la experiencia regular. Pedimos pulpo y por 19€ la cantidad era cuanto menos poco generosa. Los camareros bastante poco amables. En general esta bien, pero para nada excelente."
         },
         "neighbours": [
           {
-            "record_id": "es-02665",
-            "label": "Positive",
-            "similarity": 0.3062,
-            "text": "Great food in a beatiful environment. Fuimos por pescado y salimos todos (4x) muy satisfechos. Los postres son memorables!!\nEn general, un sitio muy recomendable!!"
+            "record_id": "es-01445",
+            "label": "Neutral",
+            "similarity": 0.1701,
+            "text": "Menú correcto a 15€. El sitio no es maravilloso, pero la comida es correcta en general, y algunas cosas como los chipirones afogaos y otras tapas están buenos. En el menú comimos los dos una paella de marisco de primero, bastante decente, y merluza a la sidra, rica pero un poco seca, y media lubina "
           },
           {
-            "record_id": "es-01434",
+            "record_id": "es-00603",
             "label": "Positive",
-            "similarity": 0.2349,
-            "text": "Sitio recomendable. He estado dos veces este verano en plan tapeo a la hora de la cena.\n\nTanto la calidad, como los precios y el servicio son muy correctos.\n\nUn sitio recomendable"
+            "similarity": 0.1679,
+            "text": "Muy buena comida en muy buena sidrería. Se trata de una sidrería nueva, con una decoración muy cuidada, y muy buen ambiente chigrero. Amplia barra con abundantes pinchos y ambiente inmejorable. Las raciones son enormes. Tiene unas parrillas muy abundantes. Y para destacar (que fue lo que nosotros pe"
           },
           {
-            "record_id": "es-05243",
+            "record_id": "es-08014",
             "label": "Positive",
-            "similarity": 0.2139,
-            "text": "Gran sitio.. Buenos productos y mejor atención. Un 10...sitio muy recomendable. Raciones muy buenas. 😊 fue jna cena muy buena"
+            "similarity": 0.1652,
+            "text": "Recomendadísimoooo!!!!. De lo mejorcito de Gijón. La comida perfecta. La atención muy buena. Un lugar con medidas de seguridad para ir con toda la tranquilidad del mundo. Se nota cuando las cosas se hacen bien."
           },
           {
-            "record_id": "es-07109",
-            "label": "Positive",
-            "similarity": 0.2089,
-            "text": "Recomendable 100%. Gracias a una recomendación tuvimos la suerte de pasarnos por allí y disfrutar de algunos de sus productos, un sitio recomendable 100%"
+            "record_id": "es-02980",
+            "label": "Neutral",
+            "similarity": 0.1613,
+            "text": "Bastante bien. Se ve que las cosas se hacen con cariño y es de agradecer. El atún riquisimo. Y las otras especialidades asiaticas bastante ricas. La lasaña de centollo no me impresionó especialmente. Un buen sitio para variar."
           },
           {
-            "record_id": "es-05343",
+            "record_id": "es-01292",
             "label": "Positive",
-            "similarity": 0.2024,
-            "text": "Sitio muy recomendable en Gijon. Muy buen sitio, cerca del centro y con una decoración fresca y moderna. La comida muy rica y buena cantidad. Recomendado 100%"
+            "similarity": 0.1448,
+            "text": "Nos gustó el cachopo..... Buen servicio en general, rápido y sin problemas... el cachopo grande y gustoso, pedimos algunas cosas más y todo en su punto, el precio no me pareció caro para estar al lado de la playa.\nSin duda volvería, pasamos un buen rato, buen final a nuestro paseo por la fachada mar"
           }
         ]
       },
       {
         "query": {
-          "record_id": "es-05290",
+          "record_id": "es-03164",
           "label": "Positive",
-          "text": "Excelente. No hay otra palabra para describirlo. Fuimos dos adultos y dos niños. Con 3 raciones comimos. Cachopo individual, mejillones y chipirones. La. comida buenísima y la atención excepcional. Paola, la camarera, un diez. Pendiente de todo pero sin agobiar, que es un punto muy difícil de encont"
+          "text": "Fantástico!!. Estuvimos comiendo en el cumpleaños de mi hija y mi marido. Riquísimo arroz con bogavante para repetir en otra ocasión. Buen precio y buen servicio. Hay que reservar."
         },
         "neighbours": [
           {
-            "record_id": "es-06753",
+            "record_id": "es-08557",
             "label": "Positive",
-            "similarity": 0.2532,
-            "text": "Estupendo. Para repetir. Estupendo restaurante. Pedimos menú cachopo para dos adultos y un niño y comimos de sobra. El trato es exquisito, no solo con los adultos, sino también con los niños. Muy atento el maitre y las dos camareras, en concreto nos atendió Tini y fue encantadora. Repetiremos sin du"
+            "similarity": 0.2523,
+            "text": "Todo riquisimo. Todo riquísimo, pedimos un provolone al pesto y lasaña a a la boloñesa. Buen precio y muy buen trato del personal.El sitio nos encantó, muy acogedor y limpio."
           },
           {
-            "record_id": "es-05525",
+            "record_id": "es-07343",
             "label": "Positive",
-            "similarity": 0.2116,
-            "text": "Excelente. Reservamos para 8 adultos y dos niños,.\nComimos el menú del sábado, que era abundante y excelente, que además de un entrante, dos primeros a elegir y dos segundos a elegir, y una variedad de postres, incluye la bodega y los cafés.\nEl ambiente es muy agradable, y la atención, muy buena.\nRe"
+            "similarity": 0.2508,
+            "text": "Arroz con bogavante. Hemos podido disfrutar de un arroz con bogavante espectacular y de una atención amable, cercana y profesional. Un verdadero placer."
           },
           {
-            "record_id": "es-04165",
-            "label": "Negative",
-            "similarity": 0.2001,
-            "text": "No se puede ser más prepotente. Llegamos a las 9:30 de la noche, dos adultos y dos niños, guiados por las buenas críticas de trío advisor. Es un local pequeño, tenía alguna mesa libre. Desde la misma puerta, una camarera se dirigió a nosotros: ¿tienen reserva? No. Pues, sin reserva, no se atiende a "
-          },
-          {
-            "record_id": "es-09694",
+            "record_id": "es-01612",
             "label": "Positive",
-            "similarity": 0.1791,
-            "text": "ESPECTACULAR. La comida buenísima, la atención de 10. La calidad, cantidad y el precio muy bien, el camarero que nos atendió fue súper majo y simpático. Sin duda alguna 100% recomendable. Con ganas de repetir de nuevo"
+            "similarity": 0.2407,
+            "text": "Buena comida, buenas vistas, buen servicio. Restaurante sin pretensiones, pero bueno y a buen precio. Muy buen servicio. Vista a la playa de lujo. Una buena elección"
           },
           {
-            "record_id": "es-09470",
-            "label": "Neutral",
-            "similarity": 0.1684,
-            "text": "Me han cobrado la bolsa por llevarme comida para casa!!!!. Fuimos 2 adultos y dos niños, recomendados muy bien acabamos comiendo dos cachopos, ya que lo que inicialmente queríamos era mucho, aún así fue mucho, no comimos el segundo mitad por no dejarlo, y el resto solicitamos para llevar, la sorpres"
+            "record_id": "es-05198",
+            "label": "Positive",
+            "similarity": 0.2323,
+            "text": "Los mejores cachopos de Gijón. Buen precio, buen servicio y ambiente agradable. Muy recomendable.\nEs mejor reserva, ya que no es muy grande el comedor."
+          },
+          {
+            "record_id": "es-01732",
+            "label": "Positive",
+            "similarity": 0.2195,
+            "text": "Buen servicio. Es un sitio que solemos ir. Nos tomamos un arroz con bogavante y solomillo de ternera asturiana muy buenos.\nServicio muy atento .\nSidra de calidad y buen escanciado.\nMuy recomendable."
           }
         ]
       }
@@ -698,7 +698,7 @@
           {
             "record_id": "zh-09455",
             "label": "Positive",
-            "similarity": 0.1182,
+            "similarity": 0.1187,
             "text": "小长假的时候家里人来上海玩，想吃一些特色小吃，正好在人民广场附近，就想到了这里。城隍庙也去过几次，总感觉小吃很少不是吃东西的地方，和回民街完全不能比。南京大排档倒是正合我意，都是很小份也很有特色的南京小吃。\\\\r\\\\n\\\\r\\\\n【位置】，南京西路，人民广场那里的世茂商都三楼，饭点人还是很多的，最好能够提前在大众点评上面排号，很方便。\\\\r\\\\n【环境】古色古香的样子，桌椅也都是八角桌和长凳，服务员的打扮也很复古。\\\\r\\\\n【菜品】最喜欢的就是这里的【盐水鸭】，每次必点，非常正宗好吃，小小的一份，鸭子处理的也非常好，肉很嫩，也不肥，很好吃。【美龄粥】是男朋友的最爱，感觉是大米粥里面掺了豆浆，"
           },
           {
@@ -712,16 +712,16 @@
     ]
   },
   "neighbour_agreement": {
-    "es": 0.5791,
-    "zh": 0.499
+    "es": 0.5889,
+    "zh": 0.5003
   },
   "mean_top1_similarity": {
-    "es": 0.2141,
+    "es": 0.2143,
     "zh": 0.1262
   },
-  "cross_language_mean_similarity": 4e-06,
+  "cross_language_mean_similarity": 3e-06,
   "vocabulary_by_language": {
-    "zh": 45378,
-    "es": 14622
+    "zh": 45329,
+    "es": 14671
   }
 }

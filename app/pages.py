@@ -560,10 +560,20 @@ class ModelsPage(Page):
         best = data.best_model
         m = data.metrics
         ranked = sorted(m, key=lambda n: m[n]["all"]["f1_macro"], reverse=True)
-        super().__init__(f"{best} is the strongest model",
-                         f"Chosen on the validation split (macro F1 {data.training['models'][best]['validation_f1_macro']:.3f}); "
-                         f"on the unseen test split it reaches macro F1 {m[best]['all']['f1_macro']:.3f} and accuracy "
-                         f"{m[best]['all']['accuracy']:.3f} on {m[best]['all']['support']:,} reviews.")
+        top = ranked[0]
+        val_f1 = data.training["models"][best]["validation_f1_macro"]
+        if top == best:
+            title = f"{best} is the strongest model"
+            lead = (f"Chosen on the validation split (macro F1 {val_f1:.3f}); on the unseen test split it reaches "
+                    f"macro F1 {m[best]['all']['f1_macro']:.3f} and accuracy {m[best]['all']['accuracy']:.3f} "
+                    f"on {m[best]['all']['support']:,} reviews.")
+        else:
+            title = f"{best} is the selected model; the linear models are almost tied"
+            lead = (f"{best} had the best validation macro F1 ({val_f1:.3f}) and was selected before the test set "
+                    f"was used. On the test split it reaches {m[best]['all']['f1_macro']:.3f}, and {top} scores "
+                    f"{m[top]['all']['f1_macro']:.3f}: a {m[top]['all']['f1_macro'] - m[best]['all']['f1_macro']:.3f} "
+                    f"difference, well within what another random split could change.")
+        super().__init__(title, lead)
         import pandas as pd
         rows = []
         for name in data.models:

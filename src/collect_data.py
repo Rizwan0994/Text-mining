@@ -136,10 +136,15 @@ def collect_spanish(log: dict) -> pd.DataFrame:
     sampled = sample_per_class(reviews, "stars").sort_values("review_id").reset_index(drop=True)
     title = sampled["title"].fillna("").astype(str).str.strip()
     body = sampled["text"].fillna("").astype(str).str.strip()
+    # Older reviews use the first words of the text as the title; keep it only
+    # when it adds something, otherwise those words would be counted twice.
+    repeats = [b.lower().startswith(t.lower().rstrip(".… ")) for t, b in zip(title, body)]
+    title = title.where(~pd.Series(repeats, index=title.index), "")
+    log["full_release"]["es"]["title_repeated_in_text"] = int(sum(repeats))
     out = pd.DataFrame({
         "record_id": [f"es-{i:05d}" for i in range(len(sampled))],
         "language": "es",
-        "text": (title + ". " + body).str.strip(". "),
+        "text": [f"{t}. {b}" if t else b for t, b in zip(title, body)],
         "rating": sampled["stars"],
         "source_review_id": sampled["review_id"],
         "restaurant_id": sampled["item_id"],

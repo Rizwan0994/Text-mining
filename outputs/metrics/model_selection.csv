@@ -1,17 +1,17 @@
 model,params,val_f1_macro,train_seconds
-Multinomial NB,"{""alpha"": 0.3}",0.7228,0.0
-Multinomial NB,"{""alpha"": 1.0}",0.7287,0.0
-Multinomial NB,"{""alpha"": 2.0}",0.7289,0.0
-Multinomial NB,"{""alpha"": 4.0}",0.7321,0.0
-Multinomial NB,"{""alpha"": 8.0}",0.7281,0.0
-Logistic Regression,"{""C"": 0.25, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7336,1.6
-Logistic Regression,"{""C"": 0.5, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7388,4.0
-Logistic Regression,"{""C"": 1.0, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7365,2.3
-Logistic Regression,"{""C"": 4.0, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7263,7.6
-Linear SVM,"{""C"": 0.03, ""class_weight"": ""balanced""}",0.7194,0.2
-Linear SVM,"{""C"": 0.05, ""class_weight"": ""balanced""}",0.7277,0.2
-Linear SVM,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.7311,0.2
-Linear SVM,"{""C"": 0.3, ""class_weight"": ""balanced""}",0.7303,0.3
-Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.707,25.8
-Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 3, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.7121,5.3
-Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 5, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.7039,3.3
+Multinomial NB,"{""alpha"": 0.3}",0.7332,0.0
+Multinomial NB,"{""alpha"": 1.0}",0.7378,0.0
+Multinomial NB,"{""alpha"": 2.0}",0.7374,0.0
+Multinomial NB,"{""alpha"": 4.0}",0.739,0.0
+Multinomial NB,"{""alpha"": 8.0}",0.7355,0.0
+Logistic Regression,"{""C"": 0.25, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7407,1.6
+Logistic Regression,"{""C"": 0.5, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7445,3.4
+Logistic Regression,"{""C"": 1.0, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.7436,4.8
+Logistic Regression,"{""C"": 4.0, ""class_weight"": ""balanced"", ""max_iter"": 3000}",0.734,6.9
+Linear SVM,"{""C"": 0.03, ""class_weight"": ""balanced""}",0.7285,0.1
+Linear SVM,"{""C"": 0.05, ""class_weight"": ""balanced""}",0.7333,0.1
+Linear SVM,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.7374,0.1
+Linear SVM,"{""C"": 0.3, ""class_weight"": ""balanced""}",0.7369,0.2
+Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.7166,25.2
+Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 3, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.7193,5.0
+Random Forest,"{""n_estimators"": 300, ""min_samples_leaf"": 5, ""max_features"": ""sqrt"", ""class_weight"": ""balanced_subsample"", ""n_jobs"": -1, ""random_state"": 42}",0.7106,3.2

@@ -33,7 +33,7 @@
       "zh": 0
     },
     "too_short": {
-      "es": 0,
+      "es": 1,
       "zh": 0
     },
     "duplicate_conflicting_label": {
@@ -50,14 +50,14 @@
     "zh": 9656
   },
   "clean_records": {
-    "es": 10199,
+    "es": 10198,
     "zh": 9924
   },
   "class_counts": {
     "es": {
-      "Neutral": 3400,
       "Positive": 3400,
-      "Negative": 3399
+      "Negative": 3399,
+      "Neutral": 3399
     },
     "zh": {
       "Neutral": 3398,
@@ -68,7 +68,7 @@
   "split_counts": {
     "es": {
       "test": 1530,
-      "train": 7139,
+      "train": 7138,
       "validation": 1530
     },
     "zh": {

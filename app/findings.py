@@ -13,8 +13,9 @@ ERROR_CASES = [
                  "marisco\" (there is no better place for seafood) and \"nada como Marinamar\" (nothing "
                  "like Marinamar). A bag-of-words model sees <i>no</i> and <i>nada</i>, two of the "
                  "strongest negative cues, and cannot tell that they negate a comparison."),
-    ("es-06865", "\"No os arrepentiréis de ir\" (you will not regret going) again praises with a "
-                 "negation, and the review is very short, so those negative-looking tokens dominate."),
+    ("es-09925", "Ironic praise: \"Un buen lugar para pasar de largo\" (a good place to walk straight past). "
+                 "The words <i>buen lugar</i> are strongly positive on their own; the idiom that turns them "
+                 "into advice to avoid the restaurant is invisible to a bag-of-words model."),
     ("zh-02306", "Here the model is arguably right and the label is wrong: the reviewer gave 4 stars "
                  "but wrote 有种被骗了的感觉 (felt cheated), 又贵又不好吃 (expensive and not tasty) and "
                  "太不满意 (very unhappy). Star ratings are a noisy proxy for sentiment."),
@@ -83,8 +84,13 @@ def build_findings(data) -> str:
           f"stop-word lists. In Chinese they appear in {neg['zh']['Positive']:.0f}% even of positive reviews "
           f"(long reviews almost always contain 不 or 没), so they separate the classes less clearly."),
         p("3. Model comparison",
-          f"{best} was selected on the validation split and is also the strongest on the unseen test split "
-          f"(macro F1 {m[best]['all']['f1_macro']:.3f}, accuracy {m[best]['all']['accuracy']:.3f}). Test ranking: "
+          (f"{best} was selected on the validation split and is also the strongest on the unseen test split "
+           if ranked[0] == best else
+           f"{best} was selected on the validation split (the test split stayed unseen until the end). On the "
+           f"test split {ranked[0]} scores {m[ranked[0]]['all']['f1_macro'] - m[best]['all']['f1_macro']:.3f} "
+           f"higher, a difference far smaller than the variation between random splits, so the choice stands. "
+           f"{best} reaches ")
+          + f"macro F1 {m[best]['all']['f1_macro']:.3f} and accuracy {m[best]['all']['accuracy']:.3f}. Test ranking: "
           + ", ".join(f"{n} {m[n]['all']['f1_macro']:.3f}" for n in ranked)
           + f". The three linear models are within {spread:.3f} of each other, so on another random split "
             f"their order could change; Random Forest is clearly weaker because individual trees use only a "

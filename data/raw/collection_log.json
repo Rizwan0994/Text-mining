@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-12-05T14:12:31+00:00",
+  "collected_at_utc": "2026-12-05T14:17:19+00:00",
   "method": "Download of the published research releases (Zenodo for Spanish, GitHub for Chinese); no direct scraping of TripAdvisor or Dianping",
   "sources": {
     "es": {
@@ -67,7 +67,8 @@
       "date_range": [
         "2008-01-01",
         "2023-09-05"
-      ]
+      ],
+      "title_repeated_in_text": 221
     },
     "zh": {
       "records": 46730,
